@@ -1,0 +1,47 @@
+{
+  "resource_type": {"id": "publication-preprint"},
+  "title": "Pure O-sequences for dense graphs and dense restrictions of projective geometries",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Wu, Peiwei",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+      },
+      "affiliations": []
+    }
+  ],
+  "description": "<p>We prove Stanley's pure O-sequence conjecture for all sufficiently large simple graphs of minimum degree at least a fixed positive fraction of the number of vertices, including disconnected graphs and graphs with small cuts. Over each fixed finite field, the same conclusion holds for all sufficiently high-rank restrictions of projective geometries of fixed positive density. The construction realizes the first differences of the h-vector up to a bounded distance from the top, then covers the remaining layers by monomials of top degree.</p><p>In both the independent-edge and fixed-edge-count random graph models at limiting density strictly between zero and one, with probability tending to one a pure ideal exists while every spanning tree has a forest of at most eight chords obstructing the pure coordinate faces prescribed by Klee and Samper. For binary matroids we recover a compatible fibre system from those faces. With a specified basis the minimum rank, corank and size of a failure are (6, 4, 10) for graphic and regular matroids and (5, 3, 8) for binary matroids. A simple planar graph attains the graphic minimum.</p>",
+  "subjects": [
+    {"subject": "Matroid h-vector"},
+    {"subject": "Pure O-sequence"},
+    {"subject": "Graphic matroid"},
+    {"subject": "Projective geometry"},
+    {"subject": "Spanning tree"}
+  ],
+  "languages": [{"id": "eng"}],
+  "rights": [{"id": "mit"}],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/stanley-pure-o-sequence-dense-graphs-matroids",
+      "scheme": "url",
+      "relation_type": {"id": "issupplementto"},
+      "resource_type": {"id": "software"}
+    }
+  ]
+}

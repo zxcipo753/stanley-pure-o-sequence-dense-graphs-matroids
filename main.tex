@@ -1,0 +1,2423 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1.14in,top=1.035in,bottom=1.035in,
+            headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{26,61,87}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Pure O-sequences for dense graphs and dense restrictions of projective geometries},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Matroid independence complexes and pure monomial order ideals},
+ pdfkeywords={matroid h-vector, pure O-sequence, graphic matroid, projective geometry, spanning tree, 05B35, 05E45, 05C80}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Pure $O$-sequences for dense graphs and matroids}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=5000
+\allowdisplaybreaks[1]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmP}{Theorem A$'$}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{cor}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi:\nolinkurl{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:#1}}}
+\urlstyle{same}
+\title{Pure $O$-sequences for dense graphs and\\
+dense restrictions of projective geometries}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $\gamma>0$, a fixed prime power $q$ and fixed $\epsilon>0$,
+we prove Stanley's pure $O$-sequence conjecture for every simple graph
+on $n\ge n_0(\gamma)$ vertices with minimum degree at least $\gamma n$
+and every rank-$r$ restriction of $\mathrm{PG}(r-1,q)$ with
+$r\ge r_0(q,\epsilon)$ and at least $\epsilon q^r$ points.
+We realize first differences up to a bounded
+distance from the last degree, then cover the remaining layers by
+monomials of top degree. In particular, almost every labelled graph
+satisfies Stanley's conjecture. Yet in almost every such graph, for
+every spanning tree, at most eight chords already preclude the pure
+coordinate faces prescribed by Klee and Samper. For a specified basis
+the least rank and corank of a failure are six and four in both the
+graphic and regular classes, and five and three in the binary class.
+\end{abstract}
+
+\section{Introduction}
+
+How much of a matroid can one retain in a monomial model of its
+$h$-vector? For a graph one might choose a spanning tree, assign one
+variable to each chord, and ask that deleting chords correspond to
+setting variables equal to zero. We show that almost every graph has a
+pure monomial model, and that in almost every graph every choice of
+tree fails this prescription even on small forests of chords.
+
+For a finite matroid $M$ of rank $r$ let $f_i$ count the independent
+sets of size $i$. Its independence complex has $h$-polynomial
+\begin{equation}\label{eq:H}
+ H_M(t)=\sum_{i=0}^r f_i t^i(1-t)^{r-i}=\sum_{i=0}^r h_i t^i .
+\end{equation}
+An \emph{order ideal} is a finite nonempty set of monomials closed
+under division. It is \emph{pure} if all its maximal members, called
+\emph{tops}, have the same degree. Its degree polynomial counts its
+monomials by total degree. Stanley \cite{Stanley} conjectured that
+$H_M$ is the degree polynomial of a pure order ideal, or equivalently
+that $h(M)$ is a pure $O$-sequence. We allow trailing zeros.
+
+\subsection{Two density theorems}
+The graphic matroid $M(G)$ has the edges of $G$ as elements and the
+forests as independent sets. Write $H_G=H_{M(G)}$.
+
+\begin{thmA}\label{thm:A}
+For each $\gamma>0$ there is an $n_0(\gamma)$ such that every simple
+graph on $n\ge n_0(\gamma)$ vertices of minimum degree at least
+$\gamma n$ satisfies Stanley's conjecture.
+\end{thmA}
+
+The hypothesis permits disconnected graphs and cuts of bounded size.
+For example, two cliques of comparable orders may be joined by an
+arbitrary set of edges. The possibility of very few edges between
+large pieces enters the proof twice, in counting extensions of a
+forest and in comparing $h_i$ with $f_i$.
+
+\begin{cor}\label{cor:random}
+Fix $0<p<1$. With probability tending to one, Stanley's conjecture
+holds for $G(n,p)$ and for the uniform labelled graph $G(n,m)$
+whenever $m/\binom n2\to p$. In particular it holds for a fraction
+$1-o(1)$ of the $2^{\binom n2}$ labelled simple graphs.
+\end{cor}
+
+In a vector matroid independence means linear independence of columns.
+A simple representation has no zero column and at most one column
+on each one-dimensional subspace. Thus a simple rank-$r$ matroid over
+$\F_q$ is a spanning set of points of $\mathrm{PG}(r-1,q)$.
+
+\begin{thmP}\label{thm:P}
+For every prime power $q$ and $\epsilon>0$ there is an
+$r_0(q,\epsilon)$ such that every simple $\F_q$-representable matroid
+of rank $r\ge r_0(q,\epsilon)$ with at least $\epsilon q^r$ elements
+satisfies Stanley's conjecture.
+\end{thmP}
+
+This includes simple binary matroids of any fixed positive density.
+The points may be distributed quite unevenly. For instance, all but
+a bounded number may lie in a hyperplane.
+
+\subsection{Pure coordinate faces}
+Fix a basis $B$ of $M$. Call the elements of $R=E(M)\setminus B$
+\emph{chords} and write $N_S=M|(B\cup S)$ for $S\subseteq R$.
+The $S$-face of an order ideal in variables $(x_i)_{i\in R}$ consists
+of its monomials supported in $S$. We impose the following condition
+on a single ideal.
+\begin{equation}\label{eq:faces}
+ \text{For every independent }S\subseteq R,\quad
+ \text{the }S\text{-face is pure with degree polynomial }H_{N_S}.
+\end{equation}
+This is a consequence of Klee and Samper's Conjecture~3.10
+\cite{KS}. Their prescription fixes exact supports and requires
+consistency across ordered based matroids. Condition \eqref{eq:faces}
+asks only for the indicated degree polynomials and purity, with
+no equivariance or fibre data. When $R$ is dependent it even leaves
+the degree polynomial of the whole ideal unspecified.
+
+\begin{thmB}\label{thm:B}
+In each model of the corollary, with probability tending to one the
+graph is connected and every spanning tree $T$ has a forest $S$ of
+at most eight chords for which the faces indexed by the subsets of
+$S$ cannot simultaneously satisfy \eqref{eq:faces} with $B=T$.
+In particular no spanning tree carries an Oh fibre system.
+\end{thmB}
+
+Intersecting the two events of probability $1-o(1)$ in Theorem~B
+and the corollary gives the separation for a single random graph.
+For a fixed basis the obstruction can already be quite small.
+
+\begin{thmC}\label{thm:C}
+For a specified basis, the componentwise minima of rank, corank and
+ground set size for failure of \eqref{eq:faces} are
+\[
+ \begin{array}{ll}
+ (6,4,10)&\text{for graphic matroids and for regular matroids},\\
+ (5,3,8)&\text{for binary matroids}.
+ \end{array}
+\]
+A simple planar graph attains the graphic and regular minima. Both
+extremal examples have explicit unrestricted pure realizations.
+\end{thmC}
+
+Here the corank is $|E(M)|-r$. A binary matroid is representable over
+$\F_2$, and a regular matroid is representable over every field.
+Oriented vertex-edge incidence matrices represent graphic matroids
+over every field. A cycle gives a signed dependence, while peeling
+leaves proves independence on a forest. A basis is a spanning forest.
+
+\subsection{Background and method}
+Merino \cite{Merino} proved Stanley's conjecture for cographic
+matroids by chip firing. For coned graphs, Kook counted the $h$-vector
+by partially edge-rooted forests \cite{Kook} and constructed the
+corresponding pure multicomplex \cite{KookPure}. Cranford et al.~\cite{CDHMOT}
+proved the biconed case and David, Lai, Oh and Wu \cite{DLOW}
+the triconed case. For simple graphs these three families are
+defined by a dominating vertex, edge or path of length two,
+respectively. For their chosen tree in a biconed graph, Cranford
+et al.~\cite[Theorem~23]{CDHMOT} also verified the first four
+Klee--Samper conditions. Theorem~A allows the domination
+number to grow without bound. Indeed, for fixed $0<\gamma<p<1$,
+$G(n,p)$ has minimum degree at least $\gamma n$ with probability
+$1-o(1)$, while for each fixed $k$ the expected number of dominating
+$k$-sets is $\binom nk(1-(1-p)^k)^{n-k}=o(1)$.
+
+Corry, Dochtermann, McClain, Perkinson and Yi \cite{CDMPY} constructed
+pure ideals from cycle systems, covering in particular graphic matroids
+of cones. Oh \cite{Oh} introduced relaxed coparking functions.
+Given a basis, the construction asks for compatible pure ideals,
+called fibres, on certain minors. Oh also
+gave a twelve-vertex graph with a specified tree for which the fibres
+cannot be chosen.
+
+Three results of Wu and Peng locate the obstructions relevant here.
+The marked eight-element binary restriction and two ten-edge
+fixed-tree examples appeared in \cite{WPone}. Pullagurla
+\cite[Proposition~6]{Pull} identified the unique matroid on at most
+eight elements with a basis admitting no fibre system. The rank-five
+criterion of \cite{WPtwo} characterizes failure at a basis by this
+marked restriction. The same paper constructs a simple graph on
+$56$ vertices with no spanning tree carrying a fibre system.
+The fixed-tree calculation on a weighted Wagner graph in
+\cite[\S7]{WPthree} supplies a four-chord obstruction.
+
+In Part~II we recover the fibres from \eqref{eq:faces} for a binary
+matroid. The key observation is that purity determines entire boxes
+at the bottom of a face. Removing them forces the residual degree
+polynomial and the compatibility of the remaining offsets. This
+transfers the known fibre obstructions to the pure-face prescription.
+A classification on four coordinates gives a direct proof of the
+regular rank bound and counts the compatible choices of linears.
+For Theorem~B we combine three local obstructions with two
+properties of the random host. The properties
+hold uniformly over short lists of vertex tuples, so they can be
+applied after the tree is chosen. This yields a bounded witness for
+every tree simultaneously.
+
+Part~I uses only the numbers $h_i$ in choosing monomials. Set
+$h_{-1}=0$ and $g_j=h_j-h_{j-1}$. If the $g_j$ count an order ideal
+$\cD$, a new variable $z$ gives the pure ideal
+\begin{equation}\label{eq:columns}
+ \bigl\{z^a u : u\in\cD,\ 0\le a\le r-\deg u\bigr\}.
+\end{equation}
+Boij et al.~\cite[Theorem~3.1 and Corollary~3.2]{BMMNZ} use this
+extra variable to prove that every finite differentiable $O$-sequence
+is pure. Indeed, the degree-$i$ layer in \eqref{eq:columns} has size
+$\sum_{j\le i}g_j=h_i$. Swartz's theorem \cite{Swartz} supplies the
+first half of $\cD$ after coloops are deleted. To continue through
+degree $r$ one would need $h$ to be nondecreasing. The graph
+$K_{4,4}$ illustrates our covering step within the biconed family
+already settled in \cite{CDHMOT}. Its $h$-vector is
+\[
+ h=(1,9,45,165,459,963,1383,1071).
+\]
+The last drop rules out extending \eqref{eq:columns} through degree seven.
+Under our density hypotheses we realize consecutive layers of
+first differences up to a bounded distance from the top. We then
+complete the remaining degrees, even when $h$ decreases, by covering
+each initial segment with degree-$r$ monomials at negligible cost in
+higher degrees. The essential estimates are a uniform lower bound
+on $h_i/f_i$ and a strict growth comparison
+for $g_i$. For graphs the latter comes from distances in a random
+forest. For projective points the corresponding estimate comes from
+collisions between two independent sums of vectors.
+
+\part{Pure ideals from the layer sizes}
+
+\section{First differences and compression}\label{sec:first}
+
+We give the algebraic and combinatorial arguments needed for the
+first half. Throughout Part~I our matroids are represented over a
+field, possibly of positive characteristic. The polynomial rings in
+the next argument are over $\R$.
+
+\subsection{Basis intervals}
+A circuit is a minimal dependent set. A loop is a zero column, and a
+coloop belongs to every basis. Deleting a loop or a coloop preserves
+$H_M$, the latter by the identity $(1-t)+t=1$. Contraction of an
+independent set takes the quotient by its span and removes its
+columns. For an element $e$ that is neither a loop nor a coloop,
+partitioning the sum \eqref{eq:H} gives
+\begin{equation}\label{eq:dc}
+ H_M=H_{M\setminus e}+tH_{M/e}.
+\end{equation}
+For a direct sum, in which the choices of independent sets are
+independent in the two factors, the polynomials multiply.
+
+Order the elements. For a basis $B$ let $P_B$ consist of the elements
+of $B$ exchangeable for a smaller element outside $B$. Assign an
+independent set to its lexicographically first completing basis. The
+sets assigned to $B$ form precisely the interval $[P_B,B]$. Indeed,
+omitting a member of $P_B$ permits a smaller completion. Conversely,
+if a smaller completing basis $B'$ exists, let $e$ be the least
+element of the symmetric difference. Then $e\in B'\setminus B$.
+The expression for $e$ in $B$ uses some $b\in B\setminus B'$,
+since $B'$ is independent. This $b$ is larger than $e$, is
+exchangeable for $e$ and was omitted. Summing \eqref{eq:H} over
+the intervals gives
+\begin{equation}\label{eq:interval}
+ H_M(t)=\sum_B t^{|P_B|},\qquad 0\le h_i\le f_i .
+\end{equation}
+The upper bound uses the distinct lower endpoints. In particular
+deletion weakly decreases each coefficient by \eqref{eq:dc}. In a
+coloopless matroid every member of a basis has a replacement.
+Ordering one basis last shows that $\deg H_M=r$.
+
+We will use a lower bound in the other direction. For any basis $T$,
+\begin{equation}\label{eq:avoid}
+ h_i\ \ge\ \#\{I: |I|=i,\ I\text{ independent},\ I\cap T=\varnothing\}.
+\end{equation}
+Order $T$ first. Such an $I$ can be completed using only elements of
+$T$, by greedily adding them in order. The result is the first
+completion $B$, since each feasible insertion still permits a basis
+extension. Each $e\in I$ has a smaller replacement in $T$, which
+spans more than $B-e$. Thus $I=P_B$ by the interval description.
+
+\subsection{The middle degree}
+
+\begin{prop}[Swartz {\cite{Swartz}}]\label{prop:sw}
+If $M$ is coloopless, $g_0,\ldots,g_{\lfloor r/2\rfloor}$ count the
+layers of an order ideal.
+\end{prop}
+
+\begin{proof}
+Let $A$ be the polynomial ring on the elements, modulo the monomials
+whose supports are dependent. Choose $r$ linear forms $\Theta$ with
+coefficient matrix invertible on each basis. Filter $A$ by the spans
+of monomials whose assigned bases are at or after a given basis.
+These are ideals since enlarging a support only restricts completions.
+The factor at $B$ is
+\[
+ \left(\prod_{e\in P_B}x_e\right)\R[x_e:e\in B],
+\]
+with outside variables acting by zero. As a module over $\R[\Theta]$
+it is free on one generator of degree $|P_B|$. Lifting this generator
+splits the corresponding quotient over $\R[\Theta]$. Consequently
+$\overline A=A/(\Theta)$ has Hilbert series equal to \eqref{eq:interval}.
+
+We prove that for generic $\Theta$ and a further generic linear form
+$\omega$, multiplication by $\omega$ on $\overline A$ is injective
+from degree $i$ to degree $i+1$ for $i<r/2$. Generic here means on a
+nonempty set given by finitely many polynomial nonvanishings.
+Once the basis minors are nonzero, the dimensions just computed
+are constant. The injection condition is open, since in each degree
+one can adjoin the columns for multiplication by $\omega$ to a
+matrix of the relations and test the resulting rank by minors.
+
+On the kernel of the representing matrix, the coordinate functionals
+are nonzero by absence of coloops. Group proportional functionals
+into classes. Every dependence involving $e$ contains a circuit
+through $e$ in its support, by minimizing an expression for its
+column in the others. Hence every circuit meeting a class contains
+all of it. A class containing a circuit is that circuit and splits
+off as a direct summand, since no other circuit can meet it.
+
+For a direct sum of circuits of sizes $b_j+1$, choose parameters
+identifying the variables within each circuit. Their restrictions to
+any basis are invertible, and the quotient is
+$\R[y_1,\ldots,y_a]/(y_j^{b_j+1}:1\le j\le a)$, with $\sum b_j=r$.
+Let $U$ multiply by $\sum y_j$ and let $D$ sum the lowering maps
+$y_j^k\mapsto k(b_j-k+1)y_j^{k-1}$ on the factors, sending $1$ to
+zero. Use orthogonal monomials with product squared norms given on
+each factor by $w_0=1$ and $w_k=k(b_j-k+1)w_{k-1}$. Then $D=U^*$
+and direct subtraction in degree $i$ gives
+\[
+ DU-UD=(r-2i)\operatorname{id},\qquad
+ \|Uu\|^2=\|Du\|^2+(r-2i)\|u\|^2 .
+\]
+This proves the base case, including loops and the empty sum.
+
+Otherwise take an independent class $S$ of size $s$. Deleting it
+imposes one equation on the kernel. Every outside coordinate remains
+nonzero as a functional there, since its functional was not
+proportional to the chosen one. Contracting $S$ projects the kernel
+onto the remaining coordinates, so it too leaves no coloops. The
+two ranks are $r-s+1$ and $r-s$, respectively. A set missing at
+least one member of $S$ is independent precisely when its part
+outside $S$ is independent. The sets containing $S$ are counted by
+contraction. Thus, writing $[s]_t=1+\cdots+t^{s-1}$,
+\begin{equation}\label{eq:series}
+ H_M=[s]_t H_{M\setminus S}+t^s H_{M/S}.
+\end{equation}
+
+Put $x_S=\prod_{e\in S}x_e$. The quotient of $\overline A$ by
+$(x_S)$ is the parameter quotient for the direct sum of $M\setminus S$
+and a circuit on $S$. Its kernel in $\overline A$ is the parameter
+quotient for $M/S$ shifted up by $s$. To see the latter assertion,
+use $s$ parameter equations to eliminate the variables on $S$.
+Multiplication by $x_S$ maps the outside polynomial ring onto the
+kernel. It kills the remaining $r-s$ equations and the nonfaces of
+$M/S$, since adjoining $S$ to their supports gives dependence.
+For generic parameters the resulting surjection is an isomorphism
+by \eqref{eq:series} and the Hilbert series calculation.
+Multiplication on this module uses the eliminated image of $\omega$.
+
+Induct on the number of elements outside direct circuit summands.
+Both children have smaller such number, since old summands persist.
+The generic conditions for the quotient hold on the original space
+of forms. For the kernel the remaining forms and the image of
+$\omega$ can be prescribed freely by first taking the pivot equations
+to be $x_e=0$ for $e\in S$. This shows that the required minors
+after elimination are nonzero polynomials after clearing pivot
+denominators. All conditions hold together because a product of
+nonzero real polynomials is nonzero. Injection on the quotient and
+on the kernel gives injection in the middle, using
+$i-s<(r-s)/2$ for the shifted module.
+
+It follows that $\overline A/(\omega)$ has dimensions $g_j$ through
+$\lfloor r/2\rfloor$. In any multiplicative monomial order the leading
+monomials of homogeneous relations are closed under multiplication.
+The complementary monomials form a basis degree by degree by row
+reduction. Truncate them at the stated degree.
+\end{proof}
+
+\subsection{Colex segments}\label{sec:colex}
+
+Represent a degree-$d$ monomial by its weakly increasing list of
+indices. In \emph{colex} order compare lists from the right, putting
+the smaller index first at the first difference. The shadow
+$\partial A$ of a family in degree $d$ consists of its degree-$(d-1)$
+divisors. We prove the form of Macaulay's theorem \cite{Macaulay}
+that we need, including the set compression of Kruskal and Katona
+\cite{Katona,Kruskal}.
+
+\begin{lemma}\label{lem:colex}
+The shadow of a colex initial segment is initial and has minimum
+cardinality among the shadows of families of the same size and degree.
+Consequently, replacing each layer of an order ideal by its initial
+segment gives an order ideal.
+\end{lemma}
+
+\begin{proof}
+Adjoining index $1$ gives the first multiple of each monomial and
+preserves order, proving the assertion about initiality.
+
+First consider $d$-element subsets of $[N]$, using strictly increasing
+lists. For $a<b$, replace $b$ by an absent $a$ whenever the resulting
+set is missing, doing this simultaneously for the pair. The new
+shadow lies in the corresponding shift of the old shadow. Indeed, a
+new face containing $a$ came from its companion containing $b$.
+A surviving face containing $b$ alone of the two indices has its
+$a$-companion in the old shadow, either from an unchanged set
+containing both or from the companion that prevented a shift.
+The other faces are unchanged or lost. Iterate to stability, using
+the decrease in the sum of indices.
+
+For a stable family let $A_0$ be the sets avoiding $1$ and $A_1$ the
+others with $1$ removed. Then $\partial A_0\subseteq A_1$, so the
+shadow has size $|A_1|+|\partial A_1|$. We prove by induction on $N$
+both minimality of $|A_1|$ among stable families and minimality of
+the shadow, with the empty family and $d=1$ immediate. Fix a colex
+prefix of the desired size. If there is a next set $B$ avoiding $1$,
+enlarge the prefix through $B$. In this enlarged prefix its
+$1$-part with $1$ removed is \emph{exactly} the shadow of its avoiding
+part. One inclusion follows by stability. For the other let
+$\{1\}\cup D$ precede $B$ and let $b=\max(D\mathbin{\triangle}B)$,
+so $b\in B$. If some index of $\{2,\ldots,b-1\}$ is absent from
+$D$, adjoining it gives an avoiding set preceding $B$. Otherwise
+$D\cup\{b\}=B$ by cardinality.
+
+If a stable family of the prescribed size had more avoiding sets
+than the original prefix, it would have at least as many as the
+enlarged one. By induction on the avoiding alphabet and monotonicity
+of shadows of prefixes, its $1$-part would also be at least as large,
+a contradiction. When there is no next $B$ the first assertion is
+immediate. Now use induction on $A_1$ in the shadow formula. Both
+parts of a prefix are prefixes, giving the set assertion.
+
+For monomials, fix a pair of variables and in every slice with all
+other exponents fixed move the slice to the end favouring the earlier
+variable. This preserves its size and cannot increase the shadow.
+Indeed the contributions in a shadow slice from decreasing outside
+exponents become nested intervals of their original sizes. Decreasing
+inside the pair gives at least $\min(a,b)$ positions from $a$ positions
+in binary degree $b>0$, attained by the same end interval. To see
+the bound, label the positions $0,\ldots,b$ and map $i$ to each
+available one of $i-1,i$ in $0,\ldots,b-1$. If a position is missing,
+map those to its left to themselves and those to its right to their
+predecessors. A full slice gives all $b$ positions. Thus the new
+union attains the lower bound given by the largest contribution.
+
+Iteration terminates by the sum of indices and gives a family closed
+under replacing any index by an earlier one. Its shadow size is
+exactly the number of members divisible by $x_1$, since a divisor
+occurs precisely when its multiple by $x_1$ occurs. The bijection
+\[
+ (i_1,\ldots,i_d)\longmapsto
+ \{i_1,i_2+1,\ldots,i_d+d-1\}
+\]
+from lists on $[N]$ to $d$-subsets of $[N+d-1]$ preserves colex and
+componentwise order, hence stability. Divisibility by $x_1$ becomes
+containment of $1$. The set result minimizes this count, proving
+the lemma.
+\end{proof}
+
+\section{Extension ratios and the size of a complete layer}\label{sec:ratios}
+
+Write $m=|E(M)|$ and take $r>0$. For $0\le j\le r$ set
+\[
+ z_j=\frac{j!f_j}{m^j},\qquad
+ A_j=\frac{z_{j+1}}{z_j}=\frac{(j+1)f_{j+1}}{mf_j}\quad(j<r),
+ \qquad A_r=0,\qquad \delta_j=1-A_j .
+\]
+For an independent set $I$ let $D(I)$ count the elements outside
+its span. Use $\E_j$ for expectation on uniform independent $j$-sets.
+Counting extensions of $I$ with weights $1$ and $1/D(I)$ gives
+\begin{equation}\label{eq:reverse}
+ \E_j D=m A_j,\qquad
+ \frac{f_j}{f_{j+1}}=\E_{j+1}\sum_{e\in I'}\frac{1}{D(I'-e)}
+ \quad(0\le j<r).
+\end{equation}
+In the second count the weights of all extensions of each $I$ sum
+to one.
+
+\begin{lemma}\label{lem:ratio}
+The sequence $A_j$ is nonincreasing. In particular $z_j^{1/j}$
+and $f_{j+1}/f_j$ are nonincreasing on their respective domains.
+\end{lemma}
+
+\begin{proof}
+We prove the factorial form of Mason's inequality by the Hessian
+method of Br\"and\'en and Huh \cite{BH}. Consider the homogeneous
+polynomial
+\[
+ P(y,x)=\sum_{I\ {\rm independent}}
+ \frac{y^{r-|I|}}{(r-|I|)!}\prod_{e\in I}x_e .
+\]
+We may take $r\ge2$. In a nonzero quadratic obtained by $r-2$
+coordinate derivatives the differentiated elements form an independent
+set. After contraction, let $C$ range over classes of proportional
+nonzero columns. The Hessian has quadratic form
+\[
+ \left(u_y+\sum_e u_e\right)^2-
+ \sum_C\left(\sum_{e\in C}u_e\right)^2 ,
+\]
+where the first sum is over all surviving nonloops. Indeed precisely
+pairs in different classes extend the differentiated set. There is
+at most one positive eigenvalue.
+
+We explain the passage from coordinate derivatives to directional
+ones. In any nonzero derivative $Q$ of degree $d\ge2$ obtained by
+coordinate and strictly positive directional derivatives, discard
+inactive variables. Its Hessian at a positive vector $v$ is
+entrywise nonnegative and connected. In fact $y^d$ occurs, and for
+each active $x_e$ the term $x_e y^{d-1}$ occurs, by keeping only the
+required elements and taking the directional differentiations on
+$y$. This uses downward closure of independence.
+
+For $d\ge3$ put $H=\nabla^2 Q(v)$ and $B_i=\nabla^2\partial_i Q(v)$.
+Assume each $B_i$ has at most one positive eigenvalue. Euler's
+identities give
+\[
+ \sum_i v_i B_i=(d-2)H,\qquad
+ B_i v=(d-2)H e_i .
+\]
+Since $v^{\mathsf T}B_i v>0$, the $B_i$-orthogonal complement of $v$
+is nonpositive. Hence for every $u$,
+\[
+ u^{\mathsf T}B_i u\le
+ \frac{(u^{\mathsf T}B_i v)^2}{v^{\mathsf T}B_i v}.
+\]
+Multiply by $v_i$, sum, and cancel $d-2$ to get
+$H\preceq H D^{-1}H$ with $D=\operatorname{diag}((Hv)_i/v_i)$.
+The matrix $D^{-1/2}HD^{-1/2}$ has positive eigenvector $D^{1/2}v$
+of eigenvalue one. Conjugating by its diagonal gives a connected
+row-stochastic matrix. Taking a coordinate of maximum modulus bounds
+every eigenvalue in modulus by one. Equality of an entry to a
+weighted average at the maximum of a real fixed vector propagates
+along edges, so the eigenspace at one is one-dimensional. Every
+eigenvalue $\lambda$ of the symmetric matrix satisfies
+$\lambda\le\lambda^2$ by the matrix inequality. Thus only one can
+be positive, and the same holds for $H$ by congruence.
+
+Inducting up from degree two now proves the assertion at positive
+points for all coordinate derivatives of $P$. After one positive
+directional derivative, each new quadratic from coordinate
+differentiation has Hessian equal to that of the corresponding
+previous cubic at the direction vector. This restarts the induction.
+Iterate, then pass to limits to permit nonnegative directions.
+
+For $1\le j<r$ take $j-1$ derivatives in the all-elements direction
+and $r-j-1$ in $y$. Restrict to $x_e=x$ for all $e$. The Hessian
+in $(y,x)$ is
+\[
+ \begin{pmatrix}
+ (j-1)! f_{j-1}&j!f_j\\
+ j!f_j&(j+1)!f_{j+1}
+ \end{pmatrix}.
+\]
+Its determinant is nonpositive, giving $A_{j-1}\ge A_j$.
+The other assertions follow from $z_j=\prod_{i<j}A_i$ and
+$f_{j+1}/f_j=mA_j/(j+1)$.
+\end{proof}
+
+\subsection{A sufficient comparison}\label{sec:capacity}
+Let $B_d(v)=\binom{v+d-1}{d}$ be the size of the complete layer of
+degree $d$ on $v$ variables. For $j>0$ and $g_j>0$ put
+\[
+ u_j=\max\{v:B_j(v)\le g_j\},\qquad
+ R_j=\frac{(j!g_j)^{1/j}}{m}.
+\]
+The product formula and $B_j(u_j)\le g_j<B_j(u_j+1)$ give
+\begin{equation}\label{eq:cap}
+ mR_j-j\le u_j\le mR_j,\qquad
+ \frac{(j+1)B_{j+1}(u_j)}{mg_j}>\frac{u_j}{m}.
+\end{equation}
+Indeed $(j+1)B_{j+1}(u_j)=u_j B_j(u_j+1)$. Thus the next colex
+segment fits over the complete part of the preceding one if
+\begin{equation}\label{eq:fit}
+ 0<g_{j+1}\le B_{j+1}(u_j).
+\end{equation}
+Every immediate divisor then belongs to the preceding segment.
+We shall compare the normalized growth of $g_j$ to $R_j$ in
+\eqref{eq:cap}. The exact transform used in both comparisons is
+\begin{equation}\label{eq:transform}
+ g_j=\sum_{s=0}^j(-1)^s\binom{r-j+1+s}{s}f_{j-s},
+\end{equation}
+obtained by taking $[t^j]$ in $(1-t)H_M(t)$.
+
+\section{Covering the last degrees}\label{sec:cover}
+
+A drop in $h$ prevents us from continuing to insert whole columns
+as in \eqref{eq:columns}. In their work on paving matroids, Merino,
+Noble, Ram\'irez-Ib\'a\~nez and Villarroel-Flores \cite[\S5.1]{MNRV}
+used a modular colouring to cover a complete layer by monomials one
+degree higher. We use one colour coordinate per added degree and
+extend the cover to arbitrary colex prefixes.
+
+For example, start with all cubics on $x_1,x_2,x_3$ and the next
+three cubics in colex, namely $x_4$ times $x_1^2,x_1x_2,x_2^2$.
+The two quartics $x_4x_1^2x_2$ and $x_4x_1x_2^2$ cover those three
+extra cubics. Deleting $x_4$ from either quartic gives a cubic
+already in the complete layer. We shall use this observation with
+a fixed suffix in place of $x_4$, choosing the free factors of the
+tops by a covering argument.
+
+\begin{lemma}\label{lem:cover}
+Suppose $r\to\infty$, $m/r\to\infty$, $\log m=O(r)$ and
+$z_r^{1/r}\ge c>0$. Fix $L\ge1$ and put $j=r-L$.
+For a colex prefix $\cB$ of size $\Theta(f_j)$ in degree $j$ there
+are monomials of degree $r$ on the variables of $\cB$ whose
+degree-$j$ divisors form exactly $\cB$ and whose divisors of degrees
+strictly above $j$ number $O(f_j/r)$ in total.
+\end{lemma}
+
+\begin{proof}
+Since $c\le z_j^{1/j}\le1$, the product argument of \eqref{eq:cap}
+gives $\Theta(m)$ variables in the largest complete layer in
+$\cB$. Also for some $c_1>0$,
+\begin{equation}\label{eq:fscale}
+ f_j\ge (c m/r)^j\ge(c_1m/r)^r .
+\end{equation}
+Indeed, if $\log m\le Cr$, then $(cm/r)^L\le e^{CLr}$, so we may
+take $c_1=ce^{-CL}$.
+
+Remove the complete layer on the first $v$ variables. Every remaining
+member has largest index $v+1$ and on removing one $x_{v+1}$ we
+obtain a prefix of size less than $B_{j-1}(v+1)$ by Pascal's
+identity. Repeat. This partitions $\cB$ into at most $j+1$ pieces,
+each a fixed suffix times a complete degree-$d$ layer on $w=O(m)$
+variables. Every suffix index is at least $w$. Indeed the next
+complete alphabet has size at most $v$ when its degree is positive.
+A degree-zero remainder is a singleton.
+
+Fix $0<\alpha<c_1/(2e)$. In a piece with $d\ge r/2$ and
+$w\ge\alpha m$, set aside the suffix. Partition the $w$ free
+variables into $L$ blocks of sizes $w_1,\ldots,w_L$ differing by
+at most one. Label the variables in block $i$ bijectively by the
+residues modulo $w_i$. Colour a monomial by the vector of sums of
+its labels in each block, counted with multiplicity and reduced
+modulo the corresponding $w_i$. Every degree-$d$ monomial has a
+degree-$(d+L)$ multiple of every colour. In each block multiply
+by the variable labelled by the difference between the desired
+and current residues.
+
+Take a smallest colour class $\mathcal T$ in degree $d+L$. Since
+$w\ge\alpha m\ge r$ eventually, $w_i\ge\lfloor w/L\rfloor\ge w/(2L)$.
+Using $d+i\ge r/2$ and $d+L\le r\le w$ gives
+\[
+ |\mathcal T|\le\frac{B_{d+L}(w)}{\prod_{i=1}^L w_i}
+ = B_d(w)\prod_{i=1}^L\frac{w+d+i-1}{(d+i)w_i}
+ \le B_d(w)\left(\frac{8L}{r}\right)^L .
+\]
+Restore the suffix to each member of $\mathcal T$. The resulting
+tops cover the piece. A degree-$j$ divisor missing $a$ suffix
+factors has $d+a$ free factors. Replacing any $a$ of them by the
+missing factors weakly increases colex order and gives a member
+of the piece, so the divisor lies in $\cB$. Each top has at most
+$\sum_{a=0}^{L-1}\binom ra=O_L(r^{L-1})$ distinct divisors strictly
+above degree $j$. Thus this piece contributes $O_L(B_d(w)/r)$
+such divisors. Summing over the disjoint pieces of this kind gives
+$O_L(|\cB|/r)$.
+
+For the remaining pieces put $k=\lceil r/2\rceil$ and choose $C_2$
+so that $w\le C_2m$ throughout. By $\binom ab\le(ea/b)^b$ and
+$r\le\alpha m$, a piece with $d<r/2$ has size at most
+$B_k(\lceil C_2m\rceil)\le(2e(C_2+1)m/r)^k$, and one with
+$w<\alpha m$ has size at most
+$B_r(\lceil\alpha m\rceil)\le(2e\alpha m/r)^r$.
+Divide both bounds by $(c_1m/r)^r$ in \eqref{eq:fscale}. The first
+ratio has $r$th root tending to zero since $k/r\to1/2$ and $m/r\to\infty$.
+The second has $r$th root $2e\alpha/c_1<1$. Thus even $j+1$ such pieces total
+$o(f_j/r^L)$. Multiply each member by $x_1^L$. Its degree-$j$
+divisors precede or equal that member, and these tops together
+contribute $o(f_j/r^L)\,O_L(r^{L-1})=o(f_j/r)$ higher divisors.
+Since $|\cB|=\Theta(f_j)$, the claimed bound follows.
+\end{proof}
+
+\begin{prop}[Completion]\label{prop:finish}
+Assume the growth hypotheses of Lemma~\ref{lem:cover}. Suppose
+$r-J=O(1)$, $J\le r$, and the colex segments of sizes
+$g_0,\ldots,g_{J-1}$ form an order ideal with
+$g_{J-1}=\Theta(f_{J-1})$. Assume further that
+\begin{align}
+ h_j-h_{J-1}&=\Theta(f_j) &&(J\le j\le r),\label{eq:gap}\\
+ f_i&=O(f_j) &&(J\le i\le j\le r),\label{eq:compar}\\
+ f_j/f_{j-1}&=o(m/r) &&(J<j\le r).\label{eq:small}
+\end{align}
+At the first step $j=J$ assume either the same ratio estimate or
+$g_J\le B_J(u_{J-1})$. Then $H_M$ has a pure realization for all
+sufficiently large $r$.
+\end{prop}
+
+\begin{proof}
+Use \eqref{eq:columns} on this order ideal, calling the original
+variables ordinary. It gives $h_i$ in degrees $i<J$ and $h_{J-1}$
+thereafter. For $j=J,\ldots,r$ in order, take the shortest colex
+prefix of ordinary monomials in degree $j$ that brings the union
+in this degree to $h_j$. For $j<r$ adjoin the tops of
+Lemma~\ref{lem:cover} for that prefix and all their divisors. At
+$j=r$ adjoin the prefix and all its divisors.
+
+To verify the procedure, first seek the prefix on unlimited variables.
+Each earlier cover at $i\ge J$ has contributed $O(f_i/r)=O(f_j/r)$
+in degree $j$ by \eqref{eq:compar}. There are boundedly many covers.
+Thus the deficit is $\Theta(f_j)$ by \eqref{eq:gap}. Increasing the
+prefix by one changes the union size by zero or one, and a prefix
+of length $h_j\le f_j$ suffices. Its shortest suitable length is
+therefore $\Theta(f_j)$. At $J$ the old layer consists of multiples
+of $z$, so the length is exactly $g_J$.
+
+The previous ordinary prefix has size $\Theta(f_{j-1})$. Its complete
+part uses $v=\Theta(m)$ letters as in Lemma~\ref{lem:cover}, and
+has the same order of size as the prefix, because
+$B_{j-1}(v+1)/B_{j-1}(v)=1+(j-1)/v$. The next complete layer on
+those letters is larger by $(v+j-1)/j=\Theta(m/r)$. Thus the new
+prefix fits there by \eqref{eq:small} or the special first-step
+bound. All its immediate divisors were already present. The cover
+has exactly that prefix as its degree-$j$ shadow, so every lower
+count is preserved at every step. Every monomial divides a degree-$r$ top.
+\end{proof}
+
+\section{Counting forests across small cuts}\label{sec:cuts}
+
+Until the end of Section~\ref{sec:graphend}, $G$ is a simple graph
+on $n$ vertices with minimum degree at least $\gamma n$, for a fixed
+$0<\gamma<1$. We may delete its bridges. They are coloops, and
+every other edge keeps a cycle through it. At any vertex the far
+sides of the incident bridges are disjoint, each of size at least
+$\gamma n$, by the degree bound at the far endpoint. Thus we lose
+at most $1/\gamma$ neighbours per vertex. Decreasing $\gamma$ by
+a factor of two and renaming it, we retain the same hypothesis.
+In particular $r=n-O(1)$ and $m=\Theta(n^2)$. Constants may depend
+on $\gamma$ and estimates involving a layer index are uniform in
+the indicated range.
+
+\begin{lemma}\label{lem:forestgrowth}
+Even in the presence of bridges there is a constant $c>0$ such that
+\begin{equation}\label{eq:grow}
+ f_{i+1}/f_i\ge c(r-i)\qquad(0\le i<r).
+\end{equation}
+Consequently $z_r^{1/r}$ is bounded away from zero, and
+$f_i\ge(c' n)^i$ for some $c'>0$.
+\end{lemma}
+
+\begin{proof}
+For a forest $F$ on the full vertex set, $D(F)$ counts the host
+edges between its components. Put $k=r-i$. Of the $n-i$ components
+of an $i$-edge forest at most $2/\gamma$ have size at least
+$\gamma n/2$. Each smaller component has at least $\gamma n/2$
+edges leaving it. For $k\ge4/\gamma$ this gives
+$D(F)\ge k\gamma n/8$, counting each edge at most twice. Now
+$\E_iD=(i+1)f_{i+1}/f_i$.
+
+For smaller $k$, use the reciprocal count \eqref{eq:reverse}.
+Root the components of any $(i+1)$-forest $F'$. For each edge $e$
+with $D(F'-e)<\gamma n/4$, the subtree below $e$ has host cut
+of size less than $\gamma n/4$. Such subtrees are disjoint or
+nested. The difference of two strictly nested ones has cut of size
+less than $\gamma n/2$, since its cut is contained in the union of
+the two cuts. Every nonempty set with a cut this small has at least
+$\gamma n/2$ vertices, by the minimum degree. Hence a chain contains
+at most $2/\gamma$ subtrees, and so does any disjoint family.
+Grouping by the length of a longest chain ending at each subtree
+gives at most $4/\gamma^2$ exceptional edges. Each costs at most one
+in \eqref{eq:reverse}, and the other terms sum to at most $4/\gamma$.
+This gives \eqref{eq:grow} after decreasing $c$.
+
+Multiplication gives $f_i\ge c^i(r)_i$, where
+$(r)_i=r(r-1)\cdots(r-i+1)$. The geometric mean of these factors
+is at least $(r!)^{1/r}\ge r/e$ by integration of $\log x$.
+In particular $z_r^{1/r}\ge c(r!)^{2/r}/m$.
+\end{proof}
+
+For each fixed $\eta>0$ a uniform $i$-forest has maximum degree
+less than $\eta n$ with probability $1-o(1)$. Indeed for
+$a=\lceil\eta n\rceil\le i$ the number violating the bound is at most
+$n2^n\binom m{i-a}\le e^{O(n)}n^{i-a}$. Here and below we use
+$\binom{n^2}{u}\le e^{O(n)}n^u$ for $0\le u\le n$, since
+$(en/u)^u\le e^n$ for $u>0$. Divide by Lemma~\ref{lem:forestgrowth}.
+
+\subsection{Restoring a bounded set of elements}
+We isolate an argument that also applies to projective points.
+
+\begin{lemma}\label{lem:restore}
+Let $M$ be coloopless and let $M_0$ be obtained by deleting at most
+$D_0$ elements. Put $r_0=\rk M_0$. If $f_a(M_0)/f_{a+1}(M_0)\le C$
+for $a<r_0$, then for $u=\min(i,r_0)$ and $0\le i\le r$,
+\[
+ f_i(M)\le 2^{D_0}\max(1,C)^{D_0}f_u(M_0),
+ \qquad h_i(M)\ge h_u(M_0).
+\]
+\end{lemma}
+
+\begin{proof}
+For the first inequality sum over the chosen deleted elements. The
+remaining size is at most $u$ and at least $u-D_0$ whenever feasible.
+For $i\le r_0$ the second inequality follows by deletion. For
+$i>r_0$ choose $i-r_0$ deleted elements independent modulo the span
+of $M_0$ and contract them successively. No chosen element becomes a
+loop and contraction preserves absence of coloops, as seen by
+projecting the dependence space. At each step \eqref{eq:dc} bounds
+the old coefficient below by the next one a degree lower. Delete
+the other restored elements. The quotient map was injective on the
+span of $M_0$, so the resulting restriction is $M_0$.
+\end{proof}
+
+\subsection{Spanning trees that avoid a forest}
+The upper bound in \eqref{eq:interval} holds in every layer. Near the
+last degree even a bounded number of edges can make a fixed basis
+a poor choice for \eqref{eq:avoid}. We first separate the large
+pieces and choose a random basis inside each.
+
+\begin{prop}\label{prop:hf}
+For a bridgeless host of the stated minimum degree, there is
+$\kappa=\kappa(\gamma)>0$ such that
+\begin{equation}\label{eq:hf}
+ \kappa f_i\le h_i\le f_i\qquad(0\le i\le r)
+\end{equation}
+for all sufficiently large $n$.
+\end{prop}
+
+\begin{proof}
+If the lower bound fails, take a sequence with
+$\min_i h_i/f_i\to0$. We will obtain a uniform positive bound on a
+subsequence.
+
+\smallskip\noindent\emph{The parts.}
+Over all subsequences, maximize the fixed number $a$ of vertex parts
+of positive limiting proportions with $o(n^2)$ edges between parts
+in total. One part is possible and each proportion is at least
+$\gamma$, by summing degrees in that part. Hence a maximum exists.
+All but $o(n)$ vertices have at least $\gamma n/2$ neighbours in
+their own part. Reassign the exceptions to parts maximizing their
+number of nonexceptional neighbours. Every part now has internal
+minimum degree at least $\beta n$ for some $\beta>0$, since a
+reassigned vertex has at least $(\gamma n-o(n))/a$ neighbours in
+its new part. The proportions and the interpart bound persist.
+
+For some $\rho>0$, in every part $V$ and eventually along this
+subsequence,
+\begin{equation}\label{eq:expand}
+ |E(S,V\setminus S)|\ge \rho n\min(|S|,|V\setminus S|)
+ \qquad(\varnothing\ne S\subsetneq V).
+\end{equation}
+Otherwise a sequence of cuts has ratio tending to zero. Both sides
+then have size at least $\beta n/2$, since a smaller side has at
+least $\beta n/2$ edges per vertex going across. Passing to limits
+of their proportions would increase $a$.
+
+Pass further so that for each pair of parts the number of edges
+between them stays bounded or tends to infinity. Delete all bounded
+groups, forming $G_0$. This deletes $O(1)$ edges, and the internal
+degrees persist. By Lemmas~\ref{lem:forestgrowth} and
+\ref{lem:restore} it suffices to prove the lower bound for $G_0$.
+
+\smallskip\noindent\emph{Tree counts.}
+For a graph with oriented incidence matrix $B$, let $L=BB^{\mathsf T}$
+be its Laplacian. For a nonempty root set $R$, the principal minor
+off $R$ counts spanning forests with one root in each component.
+Indeed, expanding the determinant of the product and grouping
+distinct column indices gives the sum of squared maximal minors of
+$B$ with root rows removed. A cycle gives dependent columns and a
+component without a root gives dependent rows. The edge count then
+forces one root per component, and peeling nonroot leaves gives
+determinant $\pm1$. In particular each principal cofactor counts
+spanning trees. Comparing the linear coefficient of $\det(L+xI)$
+in coordinates and in an eigenbasis gives
+\begin{equation}\label{eq:det}
+ \det(L|_{\one^\perp})=|V|\cdot\#\{\text{spanning trees}\}
+\end{equation}
+on vertex set $V$, with both sides zero for a disconnected graph.
+
+In each part $V$ the internal Laplacian satisfies $L\ge c_0 n I$ on
+$\one^\perp$, where $c_0=\rho^2/2$. For $u\ge0$ supported on at most
+half of $V$, integrate \eqref{eq:expand} over the upper level sets
+of $u^2$. Cauchy--Schwarz gives
+\[
+ \rho n\sum_v u_v^2
+ \le\sum_{vw\in E(V)}|u_v^2-u_w^2|
+ \le (u^{\mathsf T}Lu)^{1/2}\left(2n\sum_v u_v^2\right)^{1/2}.
+\]
+Subtract a median from a zero-sum vector and use its positive and
+negative parts. Their energies sum to at most the original energy
+by the edge formula, and their squared norms sum to at least the
+original squared norm.
+
+Fix an $i$-forest $F$ of $G_0$ of maximum degree at most $c_0 n/4$.
+Write $L_F$ for its internal Laplacian in a part. On $\one^\perp$ put
+$X=L^{-1/2}L_F L^{-1/2}$. The edge formula gives $L_F\preceq
+2\Delta(F)I$, so $0\preceq X\preceq I/2$ and
+$\tr X\le 2|F\cap E(V)|/(c_0 n)$. By \eqref{eq:det} a uniform
+spanning tree of the part avoids $F$ with probability
+\[
+ \frac{\det((L-L_F)|_{\one^\perp})}{\det(L|_{\one^\perp})}
+ =\det(I-X)\ge \exp(-2\tr X),
+\]
+using $\log(1-x)\ge-2x$ for $0\le x\le1/2$. The product over the
+parts is at least $\exp(-4/c_0)$.
+
+\smallskip\noindent\emph{Edges between parts.}
+Let $D$ be a remaining group of $d\to\infty$ edges between two
+parts. A uniform $i$-forest of $G_0$ uses fewer than $d/2$ of them
+with probability $1-o(1)$. Indeed, write $H=G_0-D$, $s=\rk M(H)$,
+$u=\min(i,s)$. We have $i-u\le a$ and $f_i(G_0)\ge f_u(H)$, since
+when $i>s$ one can extend every basis of $H$ by the same edges
+joining components. Forests using exactly $t$ edges of $D$ number
+at most $\binom dt f_{i-t}(H)$. For $d/2\le t\le i$ and $d$ large,
+\eqref{eq:grow} gives
+\[
+ \frac{f_{i-t}(H)}{f_u(H)}
+ \le\frac{C^t}{(t-a)!}
+\]
+with $C\ge1$, since there are at least $t-a$ ratios. Summation
+costs at most $(1+C)^d/(\lceil d/2\rceil-a)!=o(1)$.
+
+Choose independent uniform spanning trees of the parts. Join them
+along a fixed spanning forest of the graph of parts by choosing
+one independent uniform representative of each required group.
+This is a spanning forest of $G_0$. By the degree estimate following
+Lemma~\ref{lem:forestgrowth} and the group bound, all but $o(1)$
+of the $i$-forests are avoided with probability at least
+$2^{-a}\exp(-4/c_0)$. Averaging \eqref{eq:avoid} now gives the
+desired contradiction.
+\end{proof}
+
+\section{Distances in a uniform forest}\label{sec:diam}
+
+Alon, Nachmias and Shalev \cite[Theorem~1.1]{ANS} proved that in a
+connected graph of linear minimum degree the diameter of a uniform
+spanning tree is of order $\sqrt n$ in probability. Here we need
+an exponentially small tail at distance $\eta n$, uniformly over
+all forest sizes $i$. Conditioning on the component vertex sets
+can leave induced graphs of small minimum degree. We first control
+paths spanning few host edges, then use loop erasure for the other
+paths. The bound will let us estimate the change in extension count
+when two components merge by counting paths through the joining edge.
+
+\begin{lemma}\label{lem:diam}
+For every fixed $\eta>0$, a uniform $i$-forest in a host of linear
+minimum degree satisfies
+\[
+ \PP_i\bigl(\max_{\text{trees }T\text{ of }F}\diam T\ge\eta n\bigr)
+ \le \exp(-c_\eta n)
+\]
+for some $c_\eta>0$ and all large $n$, uniformly in $i$.
+\end{lemma}
+
+\begin{proof}
+We may suppose $t=\lceil\eta n\rceil\le i$. A path of length at
+least $t$ whose vertex set spans at most $\xi n^2$ host edges
+forces at least $t$ chosen edges in one such set. Its probability
+is bounded by
+\begin{equation}\label{eq:sparse}
+ 2^n\binom{\lfloor\xi n^2\rfloor}t
+ \binom m{i-t}\big/f_i
+ \ \le\ e^{Cn}(e\xi/\eta)^t
+\end{equation}
+by Lemma~\ref{lem:forestgrowth} and the binomial bound following it.
+Choose $\xi>0$ small enough to make this exponentially small.
+
+For paths spanning more host edges, condition on the component
+vertex sets. The trees are then independent uniform spanning trees
+of the induced graphs. We recall the path law underlying Wilson's
+algorithm \cite{Wilson} and give its proof. In a connected component
+run simple random walk from $x$ until it hits $y\ne x$. Keep a list
+starting at $x$, appending each new vertex and truncating to its
+previous occurrence on a repeat. The final list has the law of the
+$x$--$y$ path in the uniform spanning tree.
+
+Indeed the hitting time has finite mean, since from each starting
+point some simple path reaches $y$ with positive probability in
+bounded time for this fixed graph. Fix a simple path
+$v_0=x,\ldots,v_\ell=y$ and let
+$U_j=V\setminus\{y,v_0,\ldots,v_{j-1}\}$. Walks producing this
+list decompose uniquely at last departures into a return walk at
+each $v_j$ staying in $U_j$ (possibly empty) followed by the step
+to $v_{j+1}$. For the transition matrix $P$, the return weights
+sum to the $v_j$ diagonal entry of
+$(I-P_{U_j})^{-1}=\sum_{a\ge0}P_{U_j}^a$, with subscripts denoting
+principal submatrices. The series converges by the same hitting
+bound. Multiplication by the step probability $1/\deg(v_j)$ gives
+\[
+ (L_{U_j}^{-1})_{v_jv_j}
+   =\det L_{U_{j+1}}/\det L_{U_j},
+\]
+since $L_{U_j}=\operatorname{diag}(\deg v)_{v\in U_j}(I-P_{U_j})$.
+The product telescopes. By the rooted minor formula the denominator
+counts spanning trees and the numerator counts forests with one
+path vertex per component. Adding the path gives precisely the
+trees with that path.
+
+For a uniform time bound let $a_v$ denote the mean hitting time of
+$y$ from $v$. First steps give $a_y=0$ and $(La)_v=\deg v$ off
+$y$. For any edge with unequal endpoint values, sum over an upper
+level set separating its endpoints and excluding $y$. The boundary
+drops are all nonnegative, so the drop on that edge is at most
+$2|E|\le n^2$. Following a path to $y$ gives $a_v\le n^3$.
+Markov's inequality applied successively in blocks of $2n^3$ steps
+shows that more than $n^5$ steps have exponentially small probability.
+
+Now suppose the terminal list spans at least $\xi n^2$ host edges.
+At most $n\lceil\xi n/4\rceil$ pairs are closer than $\xi n/4$
+positions. Each remaining edge crosses at least $\xi n/4$ cuts
+between consecutive list entries. Summing over cuts, some prefix
+of length $a$ has at least $c n^2$ edges to the rest of the list
+for a constant $c=c(\xi)>0$. At least $cn/2$ later vertices then
+have at least $cn/2$ neighbours in the prefix, since each has at
+most $n$ neighbours.
+
+At the last transition from list length $a$ to $a+1$ this prefix
+becomes permanent. Any subsequent visit to it would reduce the
+length to at most $a$ and force another such transition. To avoid
+conditioning on a last exit, fix $a$ and a candidate transition
+time in advance. If the transition occurs, record the prefix and
+stop on returning to it or reaching $y$. At each successive visit
+before stopping to a vertex with at least $cn/2$ prefix neighbours,
+the conditional chance of a return on the next step is at least
+$c/2$. By iterated conditioning, the probability of making $k$
+such trials and avoiding a return on all of them is at most
+$(1-c/2)^k$. A last transition as above requires at least
+$\lfloor cn/2\rfloor-1$ such trials, excluding $y$. Every later
+entry of the terminal list was visited after the transition.
+Sum over lengths, times up to $n^5$ and ordered endpoint pairs.
+This polynomial factor preserves exponential decay, uniformly in
+the partition into components. Together with \eqref{eq:sparse}
+this proves the bound.
+\end{proof}
+
+\begin{prop}\label{prop:smooth}
+Uniformly for $n/3\le i<r$,
+\begin{equation}\label{eq:smooth}
+ 0\le A_i-A_{i+1}=o(\delta_{i+1}).
+\end{equation}
+In particular $A_{r-s}=o(1)$ for fixed $s\ge1$, and
+$\delta_{i-s}/\delta_i\to1$ for fixed $s$ and
+$\lfloor r/2\rfloor\le i\le r$.
+\end{prop}
+
+\begin{proof}
+Let $w_{ab}$ count host edges between components $a,b$ of $F$, so
+$D=\sum_{a<b}w_{ab}$. A uniform extension pair $(F,e)$ gives a
+uniform $(i+1)$-forest $F'$ with a uniform marked edge. Joining
+$a,b$ loses $w_{ab}$ extensions. The resulting mean is thus
+$(\E_i D^2-\E_i\sum_{a<b}w_{ab}^2)/\E_iD$. Consequently
+\begin{align}
+ 0\le A_i-A_{i+1}
+ &=\frac{\E_i\sum_{a<b} w_{ab}^2-\Var_i D}{m\,\E_iD}\notag\\
+ &\le \frac{1}{m(i+1)}
+ \E_{i+1}\sum_{uv\ {\rm internal}} d_{F'}(u,v).
+ \label{eq:dist}
+\end{align}
+The sign follows from Lemma~\ref{lem:ratio}. For the inequality
+discard the variance and count the mean loss by the mark on $F'$.
+Each host edge internal to a tree of $F'$ is lost precisely for
+marks along its path.
+
+The mean number of internal host edges is $m\delta_{i+1}\ge i+1$.
+On the event of diameters below $\eta n$, bound every distance by
+$\eta n$, and otherwise bound the sum by $mn$. Thus the last line
+of \eqref{eq:dist} divided by $\delta_{i+1}$ is at most
+$3\eta+o(1)$ by Lemma~\ref{lem:diam}. Let $\eta$ decrease to zero.
+The consequences follow by telescoping from $A_r=0$ and multiplying
+a fixed number of consecutive deficit ratios.
+\end{proof}
+
+\section{From the midpoint to the last layers}\label{sec:graphend}
+
+\subsection{The first cycles}
+The rounding error in \eqref{eq:cap} is $O(1/n)$ after normalization.
+We need an extension deficit larger than this already at the midpoint.
+
+\begin{lemma}\label{lem:cycles}
+Put $j_0=\lfloor r/2\rfloor$ and $a=\lfloor\gamma n/8\rfloor$.
+There is a constant $c_1>0$ such that
+\[
+ z_a\ge c_1,\qquad z_{j_0}=o(1),\qquad
+ \min_{j_0\le j<r} n\delta_j\longrightarrow\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+The probability that a uniform $i$-edge subset is a forest, multiplied
+by $(m)_i/m^i$, is $z_i$. For $i\le n$ this factor is bounded below
+by a positive constant, by summing $\log(1-k/m)\ge-2k/m$ for
+$0\le k<i$. At $i=a$ the expected number of cycles is at most
+$\sum_{\ell\ge3}(na/m)^\ell/(2\ell)<1/2$, since $na/m\le1/4$.
+
+At $i=j_0$ count simple cycles of even length $4\le\ell\le L$ for
+fixed $L$. The trace of the $\ell$th power of the adjacency matrix
+is at least $(2m/n)^\ell$ by the constant-vector Rayleigh quotient
+and evenness. Of the closed walks counted, at most $O_L(n^{\ell-1})$
+repeat a vertex before closure. Each simple cycle is counted $2\ell$
+times and survives with probability $(j_0)_\ell/(m)_\ell$. Since
+$2j_0/n\to1$, the mean $\mu$ of the count satisfies
+\[
+ \mu\ge\sum_{\substack{4\le\ell\le L\\ \ell\ {\rm even}}}
+                  \frac{1}{2\ell}-o(1).
+\]
+The variance is at most $\mu+O_L(1/n)$. Edge-disjoint pairs have
+nonpositive covariance by sampling without replacement. Two distinct
+cycles sharing an edge have a connected union with more edges than
+vertices, since the two cycles are linearly independent over $\F_2$.
+For a union with $v$ vertices and $e$ edges there are $O_L(n^v)$
+copies and each survives with probability $O_L(n^{-e})$. Sum over
+the finitely many shapes. Chebyshev's inequality followed by
+$L\to\infty$ yields $z_{j_0}=o(1)$. Finally
+$z_{j_0}\ge A_j^{j_0}$ for $j\ge j_0$ by Lemma~\ref{lem:ratio}.
+A bounded subsequence of $n\delta_j$ would contradict this limit.
+\end{proof}
+
+\subsection{Growth of the first differences}
+Let $c$ and $\kappa$ be the constants in \eqref{eq:grow} and
+\eqref{eq:hf}. For a sufficiently large fixed integer $K$, put
+$J=r-K$. Then
+\begin{equation}\label{eq:gpositive}
+ c_2 f_j\le g_j\le f_j \qquad(j_0\le j<J)
+\end{equation}
+with $c_2=\kappa/2$, since $h_{j-1}\le f_j/(c(r-j+1))$.
+The alternating transform \eqref{eq:transform} has a useful
+summable majorant. For $k=r-j$,
+\begin{equation}\label{eq:majorant}
+ \binom{k+1+s}{s}\frac{f_{j-s}}{f_j}
+ \le \frac{c^{-s}}{s!}\frac{k+1+s}{k+1}
+ \le \frac{(s+1)c^{-s}}{s!}
+\end{equation}
+by multiplying \eqref{eq:grow}.
+
+\begin{lemma}\label{lem:growth}
+Along any sequence $j_0\le j<J-1$ with $A_j$ bounded away from
+zero,
+\[
+ \frac{(j+1)g_{j+1}}{m g_j}=A_j+o(\delta_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Multiply \eqref{eq:transform} at $j+1$ by $(j+1)/m$ and split
+$j+1=(j+1-s)+s$. The part from $s$ is
+$O(f_{j+1}/m)=O(f_j/n)$ by \eqref{eq:majorant} with the extra
+factor $s$. The other part is
+\[
+ \sum_{s=0}^j(-1)^s\binom{k+s}{s}A_{j-s} f_{j-s}.
+\]
+Changing the binomial to $\binom{k+1+s}{s}$ costs $O(f_{j-1})$.
+Indeed for $s\ge1$ its change is
+$\binom{k+s}{s-1}\le\binom{k+s+1}{s-1}$, so apply
+\eqref{eq:majorant} at $j-1$. Here
+$f_{j-1}/f_j=j/(mA_{j-1})=O(1/n)$. For every fixed $s$,
+\[
+ 0\le\frac{A_{j-s}-A_j}{\delta_j}
+    =1-\frac{\delta_{j-s}}{\delta_j}\le1,
+ \qquad
+ \frac{A_{j-s}-A_j}{\delta_j}\longrightarrow0
+\]
+by Proposition~\ref{prop:smooth}. Truncating the summable majorant
+and then letting the truncation grow permits replacement of
+$A_{j-s}$ by $A_j$ at cost $o(\delta_j f_j)$. The sum becomes
+$A_jg_j$. Use Lemma~\ref{lem:cycles} and \eqref{eq:gpositive} to
+absorb the remaining errors and divide by $g_j$.
+\end{proof}
+
+\begin{prop}\label{prop:graphfit}
+For all large $n$, \eqref{eq:fit} holds for $j_0\le j<J-1$.
+\end{prop}
+
+\begin{proof}
+By \eqref{eq:gpositive} and Lemmas~\ref{lem:ratio} and
+\ref{lem:forestgrowth}, $R_j$ stays bounded away from zero. Suppose
+the comparison fails along a sequence and take a subsequence along
+which $A_j$ converges. If $A_j\to0$, then
+$(j+1)g_{j+1}/(mg_j)\le A_j/c_2\to0$, contradicting
+\eqref{eq:cap}. Otherwise $z_j\ge z_a A_j^{j-a}$ gives
+\begin{align*}
+ R_j&\ge(c_1c_2)^{1/j} A_j^{1-a/j}\\
+    &\ge A_j+(a/j)A_j(1-A_j)-O(1/n).
+\end{align*}
+Here $x^{-b}\ge1+b(1-x)$ for $0<x\le1$ and $b>0$ by convexity.
+Both $a/j$ and $A_j$ are bounded below, and $1/n=o(\delta_j)$.
+Hence $u_j/m\ge R_j-j/m$ exceeds the normalized growth in
+Lemma~\ref{lem:growth}, again contradicting failure by \eqref{eq:cap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+After bridge deletion, increase $K$ if necessary so that for every
+$0\le k\le K$,
+\[
+ \frac{f_{r-K-1}}{f_{r-k}}
+ \le \frac{k!}{c^{K+1-k}(K+1)!}<\frac{\kappa}{2}.
+\]
+The first bound follows from \eqref{eq:grow}. The ratio of successive
+upper bounds is $c(k+1)$, increasing in $k$, so the maximum occurs
+at an endpoint. Both endpoint bounds tend to zero as $K\to\infty$.
+Thus $h_j-h_{J-1}\ge\kappa f_j/2$ for $J\le j\le r$.
+
+Proposition~\ref{prop:sw} and Lemma~\ref{lem:colex} give the colex
+order ideal through $j_0$, and Proposition~\ref{prop:graphfit}
+extends it through $J-1$. Its last layer satisfies
+\eqref{eq:gpositive}. The bounded number of ratios in
+\eqref{eq:compar} are controlled by \eqref{eq:grow}. Finally
+$f_j/f_{j-1}=mA_{j-1}/j=o(m/r)$ throughout $J\le j\le r$ by
+Proposition~\ref{prop:smooth}. Proposition~\ref{prop:finish} now
+gives the required ideal. Restoring the bridges preserves $H_G$.
+\end{proof}
+
+\begin{proof}[Proof of the corollary]
+Use independent edge probability $\pi\to p$. For a binomial variable
+$X$ of mean $\mu$, one has $\E e^{-X}\le e^{-(1-e^{-1})\mu}$,
+so $\PP(X\le\mu/2)\le e^{-(1/2-e^{-1})\mu}$. Apply this to every
+vertex degree and sum to obtain minimum degree at least $pn/4$
+except with exponentially small probability. We also record that
+the probability of disconnection is bounded by
+$\sum_{1\le s\le n/2}n^s e^{-\pi sn/2}$, by counting empty cuts.
+
+For $N=\binom n2$ and $\pi=m/N$, conditioning on exactly $m$
+edges costs at most a factor $N+1$, since $m$ is a mode of
+$\operatorname{Bin}(N,\pi)$ by consecutive probability ratios.
+This gives both assertions in the uniform model. Apply Theorem~A
+and take $p=1/2$ for the assertion about all labelled graphs.
+\end{proof}
+
+\begin{remark}[The role of density]
+For an $n$-cycle, $f_i=\binom ni$ and $h_i=1$ for $0\le i<n$.
+Thus the uniform comparison \eqref{eq:hf} fails even though
+$1,x,\ldots,x^{n-1}$ is a pure realization. The comparison measures
+the room for the construction of Part~I.
+\end{remark}
+
+\section{Dense sets of projective points}\label{sec:points}
+
+Fix $q$ and $\epsilon>0$. Deleting all coloops preserves $H_M$.
+The loss of at most $r$ columns leaves $\Omega(q^r)$ points, so the
+rank drops by only $O(1)$, since an $s$-space has fewer than $q^s$
+projective points. Rename the remaining rank $r$ and, if necessary,
+decrease $\epsilon$ so that $m\ge\epsilon q^r$. We again work with
+a coloopless matroid. Constants in this section may depend on $q$
+and $\epsilon$.
+
+\subsection{The last independent sets}
+
+\begin{lemma}\label{lem:pointcounts}
+For some constants $C,\kappa>0$,
+\begin{equation}\label{eq:pointcounts}
+ f_i/f_{i+1}\le C\quad(i<r),\qquad
+ h_i\ge\kappa f_i\quad(i\le r).
+\end{equation}
+The first bound holds also with coloops. Whenever $q^i\le m/2$,
+it improves to $f_i/f_{i+1}\le 2r/m$.
+\end{lemma}
+
+\begin{proof}
+For an independent $(i+1)$-set $I'$ consider those $e$ for which
+$D(I'-e)<m/(2r)$. If there are $t$ such elements, the intersection
+of the $t$ spans inside $\Span I'$ has dimension $i+1-t$, by using
+$I'$ as coordinates. At least $m/2$ columns belong to the
+intersection by the union bound. Thus $q^{r-t}\ge m/2$ and $t$
+is bounded. Those terms in \eqref{eq:reverse} cost at most one
+each, and the rest cost at most $2r^2/m$ in total. The improvement
+follows because every $i$-space contains at most $q^i$ points.
+
+For the lower bound on $h_i$, suppose as before that
+$\min_i h_i/f_i\to0$ along a sequence. Whenever a hyperplane of the
+current span omits at most $2r^2$ current columns, keep only those
+on the hyperplane and continue inside their span. The rank decreases
+at each step, so the retained restriction $H$ has at least $m-2r^3$
+points and rank $s\ge r-C_0$ for a constant $C_0$. Every proper
+subspace of its span omits more than $2r^2$ of its points. Each
+removed column lies outside the final span.
+
+Group the removed columns by their projective images modulo
+$\Span H$. There are boundedly many groups, so on a subsequence we
+can fix their number and have each size bounded or tending to
+infinity. Delete the bounded groups to form $M_0$. We claim that a
+uniform independent $i$-set of $M_0$ uses only a bounded number of
+outside columns with probability $1-o(1)$, uniformly in $i$.
+Indeed, set $u=\min(i,s)$. Extension by fixed columns independent
+in the quotient gives $f_i(M_0)\ge f_u(H)$. The proportion using
+$t$ outside columns is at most
+\[
+ \binom{2r^3}{t}\frac{f_{i-t}(H)}{f_u(H)}
+\]
+for feasible $t$. Of the $u-i+t\ge t-C_0$ successive ratios in
+the fraction, all but at most a fixed $C_1$ are at most $4r/m$
+by the improvement just proved, since $|H|\ge m/2$. The others
+are bounded by the first assertion applied to $H$. For
+$t>C_0+C_1$ this gives a bound
+\[
+ C'(2r^3)^t(4r/m)^{t-C_0-C_1}.
+\]
+The sum tends to zero, since the first term is a polynomial in $r$
+divided by $m$ times a constant, and the ratio is $8r^4/m$.
+
+For each $i$ the elements with inclusion probability greater than
+$1/(2r)$ number at most $2r^2$, since the probabilities sum to
+$i$. The other points of $H$ span $H$, so choose a basis among
+them. A uniform independent $i$-set misses it with probability at
+least $1/2$. Complete this basis in $M_0$ using a fixed basis of
+projective images in the quotient and one uniform representative
+per indicated group. The probability of collision on these extra
+columns is $o(1)$ by the claim and divergence of those group sizes.
+Averaging in \eqref{eq:avoid} gives a positive lower bound for
+$h_i(M_0)/f_i(M_0)$. Lemma~\ref{lem:restore} and the ratio estimate
+for $M_0$ now contradict the choice of the sequence.
+\end{proof}
+
+\subsection{Odd supports}
+The upper bound on the number of points in a span is immediate.
+For the reverse estimate, an odd sum of uniform vectors from a
+symmetric set has a return probability controlled by a collision
+of two sums of equal length.
+
+\begin{lemma}\label{lem:odd}
+For a sufficiently large fixed $K$ and a constant $c_3>0$,
+\begin{equation}\label{eq:odd}
+ c_3 q^j/m\le\delta_j\le q^j/m
+ \qquad(\lfloor r/2\rfloor\le j\le r-K).
+\end{equation}
+The upper bound holds throughout $0\le j\le r$.
+\end{lemma}
+
+\begin{proof}
+The mean number of columns in the span of a uniform independent
+$j$-set is $m\delta_j$, giving the upper bound. Let $V$ consist of
+all nonzero scalar multiples of the columns, so
+$|V|=(q-1)m$. Draw $X_1,\ldots,X_j$ independently and uniformly
+from $V$. Conditional on linear independence their points are a
+uniform ordered independent set, since each ordering has equally
+many lifts. Failure of independence has probability at most
+\[
+ \sum_{a=0}^{j-1}\frac{q^a}{|V|}
+ \le \frac{q^{r-K}}{(q-1)|V|}
+ \le \frac{|V|}{2q^r}
+\]
+for sufficiently large fixed $K$.
+
+For any coefficient vector with odd support size $t$, its linear
+combination $Y$ has the law of a sum of $t$ independent draws, by
+scalar invariance. For a further independent draw $X$,
+\[
+ \frac{\PP(Y\in V)}{|V|}=\PP(Y+X=0)
+ =\sum_{v\in\F_q^r}\PP(Z=v)^2\ge q^{-r},
+\]
+where $Z$ is a sum of $(t+1)/2$ draws. The middle equality uses
+$V=-V$, and the last inequality is Cauchy--Schwarz. Conditioning
+on independence therefore leaves membership probability at least
+$|V|/(2q^r)$, by subtracting the failure probability before dividing
+by the conditioning probability.
+
+The number of coefficient vectors of odd support is
+\[
+ \sum_{t\ {\rm odd}}\binom jt(q-1)^t
+ =\frac{q^j-(2-q)^j}{2}\ge \frac{q^j}{q},
+\]
+since $|1-2/q|^j\le1-2/q$ for $j\ge1$. Their values are distinct
+under independence. Each projective point accounts for at most
+$q-1$ values, giving $m\delta_j\ge q^j m/(2q^{r+1})$.
+\end{proof}
+
+\subsection{The transition at the top}
+
+\begin{proof}[Proof of Theorem A$'$]
+Take a hypothetical sequence of counterexamples of increasing
+rank. Write $j_0=\lfloor r/2\rfloor$, $a=r-K$, increasing $K$ so
+that $q^a\le m/2$. For $j_0\le j\le a$,
+\begin{equation}\label{eq:close}
+ g_j/f_j=1+O(r^2/m),\qquad -\log z_j=O(q^j/m).
+\end{equation}
+Indeed in \eqref{eq:transform} we have
+$f_{j-s}/f_j\le(2r/m)^s$ and the binomial is at most
+$(r+1)^s/s!$. For the second bound sum
+$-\log A_i\le2\delta_i\le2q^i/m$ for $i<j$.
+In particular $z_a$ is bounded below. Also $z_r^{1/r}$ stays
+bounded away from zero, since the remaining $K$ factors $A_i$ are
+at least $1/(Cm)$ by Lemma~\ref{lem:pointcounts} and $\log m=O(r)$.
+
+By \eqref{eq:odd} and \eqref{eq:close},
+\[
+ R_j\ge1-O\bigl(q^j/(jm)+r^2/m\bigr)=1-o(\delta_j)
+ \qquad(j_0\le j\le a).
+\]
+Thus for $j_0\le j<a$, using $r^2=o(q^{j_0})$ and \eqref{eq:cap},
+\[
+ \frac{(j+1)g_{j+1}}{mg_j}
+ =1-\delta_j+O(r^2/m)<\frac{u_j}{m}
+ <\frac{(j+1)B_{j+1}(u_j)}{mg_j}.
+\]
+This proves \eqref{eq:fit} up to and including the step reaching $a$.
+
+Pass to a subsequence so that each of the final $K$ ratios
+$f_{i+1}/f_i$ is bounded or tends to infinity. They decrease with
+$i$ by Lemma~\ref{lem:ratio}, and $f_a/f_{a-1}\to\infty$.
+Hence there is $a\le b\le r$, at fixed distance from $r$, such
+that $f_b/f_{b-1}\to\infty$ and all subsequent ratios are bounded.
+For $a\le j\le b$ we have $g_j/f_j=1+o(1)$. Indeed with
+$x=f_{j-1}/f_j=o(1)$ the error in \eqref{eq:transform} after
+division by $f_j$ is at most
+\[
+ \sum_{s\ge1}\binom{r-j+1+s}{s}x^s
+ =(1-x)^{-(r-j+2)}-1=o(1),
+\]
+using monotonicity for $f_{j-s}/f_j\le x^s$ and multiplying
+geometric series.
+
+For $a\le j<b$, \eqref{eq:odd} at $a$ gives
+$A_j\le A_a\le1-c_4$ for some $c_4>0$, since $m\le q^r$.
+The normalized growth of $g_j$ equals $A_j(1+o(1))$, and $R_j$
+is bounded away from zero by the bound on $z_r^{1/r}$.
+If $A_j\to0$ this proves \eqref{eq:fit} by \eqref{eq:cap}.
+If $A_j$ stays bounded below, every factor from $z_a$ to $z_j$
+does too, giving $R_j\to1$ and again \eqref{eq:fit}. Any sequence
+of failures would have a subsequence in one of these two cases.
+Thus Proposition~\ref{prop:sw} and Lemma~\ref{lem:colex} extend
+to a colex ideal of first differences through $b$.
+
+If $b=r$, construction \eqref{eq:columns} finishes the proof.
+Otherwise use Proposition~\ref{prop:finish} with $J=b$. The first
+step fits by \eqref{eq:fit}. The remaining ratios are bounded above
+and bounded away from zero by Lemma~\ref{lem:pointcounts}, so
+$f_j=\Theta(f_b)$ for $b\le j\le r$ and \eqref{eq:small} holds.
+Also $h_{b-1}\le f_{b-1}=o(f_b)$ while $h_j\ge\kappa f_j$ in these
+degrees. The last ordinary layer satisfies $g_{b-1}\sim f_{b-1}$
+by the same estimates, including \eqref{eq:close} if $b=a$.
+This gives a pure realization on the chosen subsequence, a
+contradiction.
+\end{proof}
+
+\part{What pure coordinate faces force}
+
+\section{Recovering the fibres}\label{sec:fibres}
+
+We first relate \eqref{eq:faces} to the two prescriptions in the
+literature. For any $S\subseteq R$, partitioning independent sets
+according to their intersection with $S$ gives
+\begin{equation}\label{eq:support}
+ H_{N_S}(t)=
+ \sum_{\substack{I\subseteq S\\ I\ {\rm independent}}}
+ t^{|I|} H_{(M/I)|B}(t).
+\end{equation}
+Indeed $(M/I)|B$ has rank $r-|I|$ since $B$ spans $M$.
+For an independent $I$ the corresponding summand is the enumerator
+on \emph{exact} support $I$ in Klee and Samper's
+Conjecture~3.10 \cite{KS}. Their restriction axiom makes the
+$S$-face pure for independent $S$, giving \eqref{eq:faces}.
+
+\subsection{The shared columns}
+Work over $\F_2$ and write a representation relative to $B$ as
+$[I\mid A]$. For a graph the column of a chord indicates its path
+in the spanning forest, by summing the incidence columns along the
+path. Write $p_S$ for the number of basis rows meeting $S$. Those
+not meeting $S$ are exactly the coloops of $N_S$, so
+$\deg H_{N_S}=p_S$ by \eqref{eq:interval}.
+
+For $\varnothing\ne S\subseteq R$ and $i\in S$ put
+\[
+ W_i(S)=\{i\}\cup
+ \{e\in B:\supp(A_{e,\cdot})\cap S=\{i\}\},\quad
+ b_S(i)=|W_i(S)|,\quad U_S=\bigcup_{i\in S}W_i(S).
+\]
+We call the basis elements in $W_i(S)$ private. A row meeting $S$
+at least twice is shared. Transpose the shared rows restricted to
+$S$ and call the resulting list of columns $C_S$, of length
+$\ell_S$. Thus the coordinates of each shared column are indexed
+by chords. Call $S$ \emph{allowed} if $C_S$ spans $\F_2^S$.
+
+This is equivalent to independence of $U_S$. Indeed each binary
+dependence in $N_S$ is determined by its chord subset, since the
+basis part must cancel the sum of those chord columns. It is supported
+in $U_S$ precisely when the chord subset meets every shared column
+evenly. In particular every allowed $S$ is independent. For allowed
+$S$ let $K_S$ be $N_S/U_S$ with the untouched basis elements
+removed. For a sublist $D$ of shared positions,
+\begin{equation}\label{eq:complement}
+ D\text{ is independent in }K_S
+ \quad\Longleftrightarrow\quad
+ C_S\setminus D\text{ spans }\F_2^S.
+\end{equation}
+This is the same dependence test on $U_S\cup D$.
+Thus $K_S$ has rank $\ell_S-|S|$ and no coloops. Every shared
+column is nonzero and can be included in a column basis, whose
+complement is a basis of $K_S$.
+
+\subsection{The offset condition}
+We identify a monomial with its exponent vector in $\N^S$, with
+$0\in\N$, and compare vectors coordinatewise. In the terminology
+of Oh \cite[Definitions 4.6 and 4.9]{Oh}, allowed sets are the dead
+strata. A fibre system chooses for each allowed $S$ a pure order
+ideal $F_S$ in these coordinates with degree polynomial $H_{K_S}$.
+Set $F_S=\varnothing$ for every other nonempty $S$. For
+$\varnothing\ne T\subsetneq S$ define the nonnegative vector
+\[
+ d_{T,S}=b_T-b_S|_T,\qquad
+ d_{T,S}(i)=\#\{c\in C_S:\supp(c)\cap T=\{i\}\}.
+\]
+The compatibility requirement on the chosen fibres is
+\begin{equation}\label{eq:fire}
+ v\in F_S,\quad v|_T\ge d_{T,S}
+ \quad\Longrightarrow\quad v|_T-d_{T,S}\in F_T .
+\end{equation}
+In particular, a deficient projection can forbid a monomial in
+$F_S$ even when the fibre on $S$ alone is easy to realize.
+
+\begin{prop}\label{prop:equiv}
+For a binary matroid with a specified basis the following are equivalent.
+\begin{enumerate}
+\item An order ideal satisfies \eqref{eq:faces}.
+\item The basis carries a fibre system.
+\item There is an order ideal whose $S$-face is pure with degree
+polynomial $H_{N_S}$ for every $S\subseteq R$.
+\end{enumerate}
+\end{prop}
+
+The construction from (2) is Oh's relaxed coparking construction
+\cite[Theorem 4.10]{Oh}. We prove the converse by reading the
+fibres from the faces. We include the series-class counting identity
+used in the forward direction.\footnote{For the same identity see
+the proof of Theorem~2.2 in
+\href{https://doi.org/10.5281/zenodo.25094531}{\emph{Stanley's
+Pure $O$-Sequence Conjecture for All Finite Rank-Five Matroids}}.}
+
+\begin{proof}
+For nonempty $S$ define
+\[
+ J_S(t)=
+ \begin{cases}
+ t^{|U_S|}H_{K_S}(t)&\text{if }S\text{ is allowed},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+For $S\ne\varnothing$ we have
+\begin{equation}\label{eq:slab}
+ H_{N_S}=J_S+
+ \sum_{\varnothing\ne L\subseteq S}(-1)^{|L|+1}
+ H_{N_{S\setminus L}}\prod_{i\in L}[b_S(i)]_t .
+\end{equation}
+To prove it, every circuit meeting $W_i(S)$ contains the whole
+block, by the private rows. For $i\in L$ require omission of at
+least one member of each corresponding block. After the blocks
+are removed the remaining matroid is $N_{S\setminus L}$ with
+$\sum_{i\in L}(b_S(i)-1)$ private coloops removed. One can
+therefore insert arbitrary proper subsets of the blocks, with a
+block of size $w$ contributing
+\[
+ \sum_{a=0}^{w-1}\binom wa t^a(1-t)^{w-1-a}
+ =\frac{1-t^w}{1-t}=[w]_t .
+\]
+Inclusion and exclusion leave precisely the independent sets
+containing $U_S$. Their contribution is $J_S$ by contraction.
+
+\smallskip\noindent\emph{From pure faces to fibres.}
+Assume (1). For independent $S$, every top $a$ in the $S$-face
+has degree $p_S$. Its projection off coordinate $i$ belongs to the
+smaller face and has degree at most $p_{S\setminus\{i\}}$. Thus
+\begin{equation}\label{eq:baseline}
+ a_i\ge p_S-p_{S\setminus\{i\}}=b_S(i)-1 .
+\end{equation}
+It follows that imposing $a_i<b_S(i)$ for $i\in L$ cuts out exactly
+the product of the box of these widths and the $(S\setminus L)$-face.
+Indeed any member of that smaller face extends to a top in the
+$S$-face, and \eqref{eq:baseline} permits all the required decreases.
+
+Remove the union of the lower slabs $a_i<b_S(i)$ and translate the
+remaining vectors by $-b_S$. By the product description and
+\eqref{eq:slab} the untranslated region has polynomial $J_S$.
+It is empty for nonallowed $S$. Otherwise translation yields an
+order ideal $F_S$ with polynomial $H_{K_S}$, since
+$\sum_i b_S(i)=|U_S|$. Every vector in the region extends to a top
+there, so the translated ideal is pure. Projecting $b_S+v$ to
+$T$ whenever it dominates $b_T$ gives \eqref{eq:fire}.
+Every allowed set and all its subsets are independent, so these
+arguments give all required fibres and implications.
+
+\smallskip\noindent\emph{From fibres to all faces.}
+Assume (2). Say that $a$ fires $S\ne\varnothing$ if $a|_S\ge b_S$.
+Take all vectors $a\in\N^R$ such that
+\[
+ a|_S-b_S\in F_S\quad\text{for every }S\text{ fired by }a.
+\]
+This is a downset, since decreasing a vector can only lose fired
+sets and decrease the remaining offsets. It contains zero and is
+finite by the singleton bounds, since no singleton is allowed.
+Its restriction to any set of coordinates obeys precisely the same
+rule there, as all baselines are positive.
+
+On the $S$-face the vectors firing $S$ are exactly $b_S+F_S$ by
+\eqref{eq:fire}. If $a_i<b_S(i)$ for $i\in L$, no fired subset of
+$S$ can meet $L$ because baselines increase on restriction.
+These simultaneous inequalities therefore cut out the same box
+product as before. Starting at the empty face, inclusion and
+exclusion and \eqref{eq:slab} give the polynomial on every face.
+
+For purity take $a$ in the $Q$-face. Fired sets are closed under
+union because enlarging a set decreases the old baselines. Take the
+largest fired set $S$, or use $S=\varnothing$ with empty offset.
+Starting with $L=Q\setminus S$, remove one index $i$ at a time
+with $a_i<b_{S\cup L}(i)$, which exists whenever $L\ne\varnothing$
+by maximality of $S$. At its removal raise that coordinate to
+$b_{S\cup L}(i)-1$. The final sum on these exterior coordinates is
+$p_Q-p_S$, since each basis row touching $Q$ and avoiding $S$ is
+counted at its last remaining neighbour. No set meeting the
+exterior can fire after these changes. Its first removed index was
+left below the baseline even with all later indices and $S$ present.
+Extend the offset on $S$ to a fibre top. This preserves the rule on
+its subsets by \eqref{eq:fire} and gives degree
+$|U_S|+\ell_S-|S|=p_S$ there, or zero if $S$ is empty.
+We have reached a dominating vector of degree $p_Q$. This proves
+(3), which immediately implies (1).
+\end{proof}
+
+By \eqref{eq:support}, subtracting the contributions from proper
+subsets in (3) gives the exact support counts, including zero on
+dependent supports. In the constructions below we will choose the
+fibres by a fixed order on the chords. The choices for a subset
+use only the ordered restriction to its chords and $B$, so they
+also commute with chord restrictions and order-preserving
+isomorphisms.
+
+\section{The least obstructions at a specified basis}\label{sec:min}
+
+Write a shared column as the string of its chord names. In numerical
+tables we use the mask $\sum_{i\in T}2^{i-1}$ for a subset $T$ of
+numbered coordinates. The list $C_T$ is obtained from $C_S$ by
+projecting onto $T$ and retaining weights at least two. If every
+retained column has even weight, the all-ones functional annihilates
+the list. Then $F_T=\varnothing$, and \eqref{eq:fire} forbids every
+offset divisible by the monomial with exponents $d_{T,S}$ on $T$
+and zero elsewhere. We call this the even-projection test.
+
+\subsection{Two extremal examples}
+For the binary example take the five unit columns as basis and add
+\[
+ a=(1,1,1,1,0)^{\mathsf T},\quad b=(1,1,1,0,1)^{\mathsf T},
+ \quad c=(1,1,0,1,1)^{\mathsf T}.
+\]
+This is the marked restriction of \cite[\S3]{WPone}. For
+$S=\{a,b,c\}$ the shared list is $abc,abc,ab,ac,bc$. The pair
+columns form a triangle spanning the even subspace, and $abc$
+completes the rank. By \eqref{eq:complement}, an independent
+deletion may use at most one of the two identical columns and at
+most one of the three pair columns. Thus $H_{K_S}=(1+t)(1+2t)$.
+Every pair of coordinates has extra counts $(1,1)$ and only even
+shared projections. All mixed quadratics are forbidden. Two
+squares cannot cover all three required linear monomials.
+
+For the graphic example take the path $0,1,\ldots,6$ as tree and
+use chords $a=03$, $b=05$, $c=16$, $d=36$. This is the second
+seven-vertex fixed-tree example of \cite{WPone}, with the old
+tree path $5,3,1,0,2,4,6$ relabelled in order. Suppressing vertices
+$2,4$ gives a wheel with hub $3$ and rim $0,1,6,5$. In particular
+the graph is simple and planar. The edge $03$ dominates the graph,
+so the biconed theorem \cite{CDHMOT} already gives unrestricted
+purity. The obstruction concerns the specified tree. In path order
+the shared list is
+\[
+ ab,\quad abc,\quad abc,\quad bcd,\quad bcd,\quad cd .
+\]
+The four types are independent, as subtracting the end pairs from
+their neighbouring triples gives $c,b$, respectively. The residual
+has two parallel pairs in direct sum and two loops by
+\eqref{eq:complement}, so $H_{K_S}=(1+t)^2$. The even-projection
+tests are
+\[
+ \begin{array}{c|ccccc}
+ T&acd&abd&ab&cd&bc\\ \hline
+ \text{forbidden divisor}&x_a&x_d&x_b^2&x_c^2&x_bx_c .
+ \end{array}
+\]
+They leave no quadratic. In both examples $S$ is independent, so
+Proposition~\ref{prop:equiv} applies even to the face requirements
+on subsets of $S$ alone.
+
+Here are unrestricted realizations. Write a top as its exponent
+string. For the binary example the tops are
+\[
+ \mathtt{005,\ 014,\ 023,\ 032,\ 041,\ 113,\ 131,\ 311}.
+\]
+For the graph they are
+\[
+ \begin{gathered}
+ \mathtt{0033,\ 0132,\ 0213,\ 0312,\ 1023,\ 1203,\ 1302,}\\
+ \mathtt{2031,\ 2130,\ 2310,\ 3021,\ 3120,\ 3201,\ 3300}.
+ \end{gathered}
+\]
+\begin{samepage}
+Counting independent subsets and divisors gives, respectively,
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Independence counts $f$ & Divisor counts $h$\\
+\midrule
+Binary & $(1,8,28,56,67,40)$ & $(1,3,6,10,12,8)$\\
+Graphic & $(1,10,45,120,203,210,105)$ & $(1,4,10,20,28,28,14)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+These small counts can be reproduced by testing each subset of
+columns for full column rank and, for each top $a$, taking the
+union of the boxes $\prod_i\{0,\ldots,a_i\}$. Applying
+\eqref{eq:H} to the middle column gives the last.
+
+\subsection{Fibres on at most three coordinates}
+A singleton or pair is never allowed over $\F_2$. In any allowed
+set with $\ell_S=|S|$ the residual has rank zero and the fibre
+$\{0\}$ always works. Indeed if $d_{T,S}=0$, then $U_T\subseteq U_S$
+is independent and the required offset in $F_T$ is zero.
+
+An allowed triple must have type $abc$ and at least two of
+$ab,bc,ac$, since pairs alone span the even subspace. For a regular
+matroid all four types cannot occur. To see this restrict to the
+basis and these three chords. Over any field, given its matrix
+$[I\mid A']$, the matrix $[-(A')^{\mathsf T}\mid I_3]$ represents
+the complementary bases, by expanding the two basis determinants
+to the same square minor of $A'$. Thus the column independence
+pattern in the latter matrix is independent of the field, since
+every independent set extends to a basis. Over $\F_2$ the four
+types with the three units would give all seven nonzero three-bit
+vectors. In a real representation normalize the units and rescale
+coordinates so that the triple point is $(1,1,1)$, possible because
+it avoids each coordinate plane. The pair points must then be
+proportional to $(1,1,0),(1,0,1),(0,1,1)$, each in its coordinate
+plane and on the line through the triple point and the remaining
+unit. Their determinant is $-2$, whereas the binary pair points
+are dependent.
+
+Thus the regular types, after naming the coordinates, are
+$ab,bc,abc$ with positive multiplicities $u,v,w$. Choose $u\ge v$,
+breaking ties by taking the larger indexed endpoint for $a$.
+Use the box
+\begin{equation}\label{eq:box}
+ 0\le y_a<u,\qquad 0\le y_b<v,\qquad 0\le y_c<w
+\end{equation}
+for the offset $y$. The types are independent, so each class must
+retain at least one member in the spanning complement. Hence the
+polynomial is $[u]_t[v]_t[w]_t$. On $ab$ the extra count at $b$
+is $v$, on $bc$ that at $b$ is $u$, and on $ac$ that at $a$ is $u$.
+Each singleton costs all incident shared columns, at least its
+width. Thus \eqref{eq:fire} holds. This proves the regular lower
+bound for corank at most three in arbitrary rank.
+
+For binary rank at most four the only additional triple has all
+four types once. Its residual has a loop from $abc$ and three
+parallel nonloops, so $H_{K_S}=1+2t$. Use zero and the first two
+linears. Each pair has both costs positive and each singleton
+costs more than one. Larger allowed sets in this rank range have
+residual rank zero. Together with the absence of allowed sets
+in corank at most two, this proves both binary lower bounds.
+
+The numerical bounds in Theorem~C have precedents for fibres.
+Oh \cite[Theorems~6.7--6.8]{Oh} proved that every basis carries a
+fibre system in corank two or rank at most four. Pullagurla
+\cite[Proposition~6]{Pull} established the absolute minimum
+$(5,3,8)$ for fibre failure, attained by the binary example above.
+In rank five the criterion of Wu and Peng \cite[Theorem~3.1]{WPtwo}
+excludes failure for regular matroids, since the required marked
+restriction has the dual of the Fano matroid as a minor. Together
+with the corank-three argument above this gives the regular lower
+bounds. Both seven-vertex
+witnesses at $(6,4,10)$ occur in Wu and Peng \cite[\S5]{WPone}.
+
+The new converse in Proposition~\ref{prop:equiv} recovers fibres from
+pure faces, so each fibre obstruction forces failure of \eqref{eq:faces}.
+The four-row classification below gives a self-contained structural
+proof of the regular rank bound and refines it by giving the joint
+distribution of the numbers of required and available linears.
+
+\subsection{The four-row classification}
+In regular rank at most five, an allowed four-set of positive
+residual rank has exactly five shared columns. We give a direct
+count of the available linears and then the full distribution.
+The reason for the tie rule in \eqref{eq:box} will appear in the
+count.
+
+\begin{lemma}\label{lem:four}
+Let $C$ be a multiset of five four-bit columns of weight at least
+two, spanning $\F_2^4$. Suppose no triple projection contains all
+four shared types. With the triple choices \eqref{eq:box}, let
+$h$ be the required number of linears and $v$ the number of unit
+vectors passing \eqref{eq:fire} on every proper nonempty subset.
+Then $v\ge h$.
+\end{lemma}
+
+\begin{proof}
+Call a column indispensable if deleting its position lowers rank,
+and let $k$ count these columns. By \eqref{eq:complement} they are
+the loops of the rank-one residual, so $h=(5-k)-1=4-k$.
+It suffices to bound the number of rejected coordinates by $k$.
+
+For each indispensable column $p$ there is a unique row set $Z_p$
+whose sum takes value one on $p$ and zero on every other column.
+Indeed the other columns span a hyperplane missing $p$, and the
+field is binary. Put $I_p=Z_p\cap\supp(p)$, of odd size.
+Group together all columns with $I_p=\{i\}$ for the same $i$.
+We show that each group accounts for at most its size in rejected
+coordinates, and each column with $|I_p|=3$ accounts for at most one.
+
+If the unit at $i$ is rejected on a subset $T$ with a positive
+extra count, the only singleton intersection is a single occurrence
+of $\{i\}$. The offset left on $T$ is zero, so the shared projection
+must fail to span. The projection of the full list spans. Thus a
+nonzero functional on $T$ killing the shared projection must be one
+on the unique singleton column $p$. Extending by zero outside $T$
+gives $Z_p$, and $I_p=\{i\}$. This rejection is accounted for by
+the group at $i$.
+
+With all extra counts zero, the shared projection spans, so $T$
+is a triple. Use the notation $ab,bc,abc$ of \eqref{eq:box}.
+Rejection means that the corresponding width is one. If the
+multiplicity of $bc$ is one, its unique column $p$ has $Z_p=ab$
+and $I_p=\{b\}$, accounting for rejection at $b$. If the
+multiplicity of $abc$ is one, its column has $Z_p=I_p=abc$,
+accounting for rejection at $c$. Such a column determines the
+triple, whose orientation is fixed, so accounts for just one
+coordinate.
+
+Finally, if the multiplicity of $ab$ is one, both pair types occur
+once. Their columns belong to the group at $b$, with row sets
+$bc$ and $ab$. The extra rejection is at $a$, the larger of the
+two endpoints $a,c$. For a group of size $s$ at $b$, collect all
+endpoints $j$ for which some member has $Z_p=\{b,j\}$. There are
+at most $s$ of them. Only endpoints larger than the least one can
+be extra rejections, hence at most $s-1$ if the group is nonempty.
+Together with $b$ itself this gives at most $s$ rejections.
+Summing proves the assertion.
+\end{proof}
+
+\smallskip\noindent\emph{Complete census.}
+Keeping the coordinates labelled and the column positions unordered,
+the joint distribution in Lemma~\ref{lem:four} is
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$(h,v)$ & $(1,1)$ & $(1,2)$ & $(1,3)$ & $(2,2)$ & $(2,3)$ & $(3,3)$ & $(3,4)$ & $(4,4)$\\
+\midrule
+Lists & 256 & 340 & 92 & 24 & 84 & 60 & 24 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, use the alphabet
+\[
+ \mathcal A=(3,5,6,7,9,10,11,12,13,14,15).
+\]
+Loop over $c_1\le\cdots\le c_5$ from $\mathcal A$, taking each
+choice once. For a mask $T$ let $C(T)$ be the list of bitwise
+intersections $c_j\cap T$ of weight at least two. Test spanning on
+$T$ by requiring that every nonempty $U\subseteq T$ meet some
+member of $C(T)$ oddly. This tests the absence of a nonzero left
+null vector. Of $\binom{15}5=3003$ lists, $1215$ span on mask $15$.
+Discard a further $323$ for which $C(T)$ has four distinct entries
+at some $T\in\{7,11,13,14\}$.
+
+For each surviving list, compute
+\[
+ h=-1+\sum_{j=1}^5
+ \one\{C\text{ with position }j\text{ deleted still spans}\}.
+\]
+This is $f_1(K_S)-1$ by \eqref{eq:complement}, and $\rk K_S=1$.
+Initialize $P=\{1,2,3,4\}$. The following operations complete a
+row of the tally.
+\begin{enumerate}
+\item For $T=1,\ldots,14$ compute $d_i=\#\{j:c_j\cap T=\{i\}\}$
+for $i\in T$. For each $k\in P$ put $y_i=\one\{i=k\}-d_i$.
+If any $y_i<0$, leave $k$ in $P$ for this test.
+\item Otherwise erase $k$ if $C(T)$ fails to span on $T$.
+When it spans, $T$ is a triple. Orient its two pair types by
+multiplicity and then by endpoint index as in \eqref{eq:box}.
+Erase $k$ if any $y_i$ reaches the width there.
+\item After all fourteen masks, increment the entry $(h,|P|)$ by one.
+\end{enumerate}
+These loops give the displayed eight nonzero counts, summing to
+$892$. The two erasure rules are exactly the false conclusions
+in \eqref{eq:fire} when its antecedent holds. The zero offset
+passes because $d_{T,S}=0$ implies $U_T\subseteq U_S$.
+
+\begin{proof}[Proof of Theorem C]
+Choose the first $h$ passing linears in chord order together with
+zero for each four-set of Lemma~\ref{lem:four}. This is a pure
+rank-one fibre since every coloopless residual of rank one has
+$h_1>0$. Each choice uses only the previously fixed triple boxes.
+All other allowed four-sets and all allowed five-sets in regular
+rank at most five have residual rank zero. No larger set can be
+allowed. This gives simultaneous fibres for every basis in that
+range. Proposition~\ref{prop:equiv} and the preceding corank and
+binary bounds give the separate minima of rank and corank.
+Adding them gives the size bounds, attained by the two examples.
+\end{proof}
+
+Adding coloops to either example preserves the face polynomials and
+independence of the selected chords. Thus the based assignment in
+Conjecture~3.10 fails in each binary rank at least five and in each
+graphic or regular rank at least six.
+
+\section{Three obstructions on tree paths}\label{sec:local}
+
+To use Theorem~C inside a large tree one must account for changes
+in path lengths. Private edges cause no difficulty. They affect
+the baseline, but neither the residual nor any of the differences
+$d_{T,S}$. The following three configurations handle a long path,
+three separated branches and a vertex with many two-edge branches.
+Tree edges outside the indicated subtree can be arbitrary.
+
+\subsection{Four chords}
+Suppose the shared list has types and multiplicities
+\[
+ \begin{array}{c|ccccc}
+ \text{type}&ab&abc&bcd&cd&ad\\ \hline
+ \text{multiplicity}&P&S&T&Q&W
+ \end{array}
+ \qquad P,S,T,Q>0,\quad W\ge0 .
+\]
+Here $S,T$ denote lengths. The first four types are independent
+and $ad=abc+bcd$, so the full chord set is allowed. This is the
+quartet calculation of \cite[\S7]{WPthree} with variable lengths
+and with the case $W=0$ included.
+
+\begin{lemma}\label{lem:quartet}
+The four chords preclude \eqref{eq:faces} in either of the ranges
+\begin{equation}\label{eq:quartet}
+ S,T>P+Q,\qquad\text{or}\qquad
+ P=Q=1,\quad S,T\ge2,\quad W\ge1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:complement}, the two end classes of sizes $P,Q$ each
+have to retain a member. Thus they contribute circuit factors with
+polynomials $[P]_t,[Q]_t$. In the remaining factor the complement
+must meet at least two of the three classes of sizes $S,T,W$.
+For $W>0$ the circuits are the unions of two classes. For $W=0$
+each of the classes of sizes $S,T$ is a circuit. This factor has
+corank two. In both ranges its shortest circuit is longer than
+$P+Q$. Consequently its $h$-polynomial agrees through degree $P+Q$
+with $(1-t)^{-2}$. Indeed, summing \eqref{eq:H} formally over
+\emph{all} subsets of a ground set of size $s$ and rank $s-2$
+gives $(1-t)^{s-2}(1+t/(1-t))^s$, and omitted dependent terms
+start in larger degrees.
+
+The even-projection tests on $acd,abd,bc$ give, respectively,
+\[
+ v_a<P,\qquad v_d<Q,\qquad v_b<P\ \text{or}\ v_c<Q .
+\]
+Thus the enumerator of offsets passing these three tests is
+\[
+ [P]_t[Q]_t\,\frac{1-t^{P+Q}}{(1-t)^2}.
+\]
+Its coefficient in degree $P+Q$ is one less than required.
+\end{proof}
+
+For a placement, take two ordered adjacent pairs $(u,v),(x,y)$
+directed towards each other on the tree path from $u$ to $x$.
+Let $z$ project onto the segment from $v$ to $y$ at $o$, meaning
+that the path from $z$ first meets the $u$--$x$ path there.
+The chords
+\begin{equation}\label{eq:placement}
+ a=uz,\qquad b=uy,\qquad c=vx,\qquad d=xz
+\end{equation}
+give $P=Q=1$, $S=d(v,o)$, $T=d(o,y)$ and $W=d(o,z)$.
+Figure~\ref{fig:four} records the shared supports also for longer
+end segments. When $W=0$ we use $S,T\ge3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.06cm,y=0.95cm,thick,
+ dot/.style={circle,fill=black,inner sep=1.65pt},
+ every node/.style={font=\small}]
+ \draw (0,0)--(10,0) (5,0)--(5,1.05);
+ \foreach \xx/\name in {0/u,1.6/v,5/o,8.4/y,10/x}
+   \node[dot,label=below:$\name$] at (\xx,0) {};
+ \node[dot,label=above:$z$] at (5,1.05) {};
+ \foreach \xx/\word/\len in {0.8/ab/P,3.3/abc/S,6.7/bcd/T,9.2/cd/Q}{
+   \node[above] at (\xx,0.02) {$\word$};
+   \node[below,text=ink] at (\xx,-0.03) {$\len$};
+ }
+ \node[left] at (5,0.56) {$ad$};
+ \node[right,text=ink] at (5,0.56) {$W$};
+\end{tikzpicture}
+\caption{Tree segments for the four chords in \eqref{eq:placement}.
+Each segment carries its chord support and its length. The branch
+to $z$ disappears when $z=o$.}\label{fig:four}
+\end{figure}
+
+\subsection{Seven chords}
+Take three vertices called hubs whose tree median, the common vertex
+of their three pairwise paths, is distinct from all three. The arms
+from the median to the hubs have arbitrary positive lengths. Choose
+eight distinct neighbours of the hubs off the connecting subtree,
+in the hub order
+\[
+ 1\,2\,3\,1\,2\,3\,1\,2 .
+\]
+Require the seven successive edges in this word as chords, numbered
+in path order. For unit arms this is Oh's example
+\cite[\S7]{Oh}.
+
+\begin{lemma}\label{lem:seven}
+These seven chords preclude \eqref{eq:faces} for all positive arm
+lengths.
+\end{lemma}
+
+\begin{proof}
+The six internal vertices of the chord path give consecutive pairs
+of coordinates, with masks $3,6,12,24,48,96$. Each tree edge on
+an arm records the chords with exactly one endpoint at a neighbour
+of its hub. The masks for the three arms are $109,91,54$, repeated
+by their lengths. The pairs span the even subspace and $109$ has
+odd weight, so the rank is seven.
+
+For unit lengths the removable positions, labelled by masks, are
+$6,48,54,91,109$. Of their ten pairs only $\{6,48\}$ and
+$\{91,109\}$ cannot be removed together. For example, the two
+relations on the nine columns have supports
+$\{6,48,54\}$ and $\{54,91,109\}$, as seen by binary addition.
+They are independent and exhaust the two-dimensional relation
+space. A deletion keeps full rank precisely when the restrictions
+of these two relations span the coordinates deleted, by projecting
+the kernel. This gives the stated singletons and pairs. Thus
+$f(K)=(1,5,8)$ and $H_K=1+3t+4t^2$.
+
+Duplicating an arm column cannot decrease $h_2(K)$. Each such column
+is dispensable for spanning, since the six pairs and an odd arm
+remain. Its duplicate is likewise dispensable, and the indispensability
+of every other column is unchanged. By \eqref{eq:complement} the
+number of loops in $K$ is unchanged. Its size and rank both rise by
+one. A circuit involving either copy must involve both, and the two
+copies together are independent in $K$ since the original was a
+nonloop. Thus the number of two-element circuits cannot increase.
+After loops are ignored, expansion of \eqref{eq:H} in rank at least
+two gives
+\[
+ h_1=\#\{\text{nonloops}\}-\rk K,\qquad
+ h_2=\binom{h_1+1}{2}-\#\{\text{two-element circuits}\}.
+\]
+This proves $h_2\ge4$ for all arm lengths.
+
+The masks in the following row have even intersection with every
+arm mask. The pair columns give the listed singleton intersections,
+so the tests are independent of all three lengths.
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Test mask & $126$ & $7$ & $112$ & $63$ & $121$ & $65$ & $79$\\
+Forbidden divisor & $x_2$ & $x_3$ & $x_5$ & $x_6$ &
+ $x_1x_4$ & $x_1x_7$ & $x_4x_7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the squares on coordinates $1,4,7$ remain in degree two,
+one fewer than needed even for unit lengths.
+\end{proof}
+
+\subsection{Eight chords}
+Take six arms of length two at a common root. Denote the inner and
+outer vertices by $P_i,C_i$, respectively, for $0\le i\le5$.
+Require the eight successive chords along the path
+\begin{equation}\label{eq:eightpath}
+ C_0,\ P_1,\ P_2,\ C_3,\ C_4,\ C_2,\ C_5,\ C_1,\ P_3 .
+\end{equation}
+
+\begin{lemma}\label{lem:eight}
+The chords in \eqref{eq:eightpath} preclude \eqref{eq:faces}.
+\end{lemma}
+
+\begin{proof}
+The outer edge of each arm sees the chords incident with its outer
+vertex. The inner edge sees the symmetric difference of the chord
+incidences at its two vertices. Numbering chords in path order gives
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm $i$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Outer edge & 1 & 192 & 48 & 12 & 24 & 96\\
+Inner edge & 1 & 195 & 54 & 140 & 24 & 96\\
+\bottomrule
+\end{tabular}
+\end{center}
+After removing private edges the shared list in increasing order is
+\[
+ 12,\ 24,\ 24,\ 48,\ 54,\ 96,\ 96,\ 140,\ 192,\ 195 .
+\]
+The distinct types span. Indeed the binary sums $195+192$,
+$54+48$ and $140+12$ give masks $3,6,128$, respectively, where
+addition denotes symmetric difference. The seven consecutive pairs
+$3,6,12,24,48,96,192$ and $128$ span all eight coordinates.
+Thus the eight types are independent. Two are doubled and the
+residual has polynomial $(1+t)^2$.
+
+The following table lists even-projection tests. The second row
+records, with repetition, the positions of singleton intersections
+with the shared list. Each entry represents one forbidden divisor.
+\begin{center}
+\begin{tabular}{@{}l*{11}{c}@{}}
+\toprule
+Mask & 1 & 3 & 248 & 28 & 126 & 7 & 228 & 134 & 63 & 227 & 129\\
+\midrule
+Positions & 1 & 2 & 4 & 5 & 7 & $3,3$ & $3,6$ & $3,8$ & $6,6$ & $6,8$ & $8,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, intersection with mask $7$ gives singletons at bit
+three from $12$ and $140$, while the other nonempty intersections
+are $6$ and $3$. The first five tests leave coordinates $3,6,8$,
+and the last six exclude every quadratic on them.
+\end{proof}
+
+\section{A simultaneous obstruction for all spanning trees}\label{sec:all}
+
+Write $b=\lceil(\log n)^2\rceil$, using natural logarithms. A direct
+union bound over spanning trees would count the same local
+configurations many times. We prove two properties of the host
+alone, then reason about an arbitrary tree in that host.
+
+\begin{lemma}\label{lem:host}
+In each random graph model of the corollary, the following properties
+hold with probability tending to one.
+\begin{enumerate}
+\item Fix a finite graph pattern with its vertices partitioned into
+$d\ge2$ ordered groups and with all required edges going between
+groups. For each group prescribe a list of $b$ ordered tuples of
+vertices, of the size of that group. Require all vertices in all
+tuples to be distinct. For every such system of lists one can
+select one tuple per group realizing every required edge.
+This holds simultaneously for any fixed finite collection of patterns.
+\item For any fixed $C>0$, every set of at most $C\log b$ vertices
+has more than $\sqrt n$ vertices outside its closed host
+neighbourhood.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the independent model with parameter $\pi\to p\in(0,1)$.
+For fixed lists, greedily retain selections from the $b^d$ choices,
+discarding after each retention all choices agreeing with it in at
+least two groups. At most $\binom d2 b^{d-2}$ choices are discarded
+at a step, including the retained choice itself. Thus at least
+$b^2/\binom d2$ selections can be tested independently. Two tests
+sharing an edge would agree in two groups. Each succeeds with
+probability bounded below by a positive constant. The failure
+probability $\exp(-\Omega(b^2))$ absorbs the
+$\exp(O(b\log n))$ systems of lists.
+
+For a fixed set of size $s\le C\log b$ the number of vertices
+outside its closed neighbourhood is binomial with mean
+$(n-s)(1-\pi)^s=n^{1-o(1)}$. Use the exponential lower-tail
+bound in the proof of the corollary and sum over
+$\exp(O(\log b\log n))$ sets. Both error bounds still tend to zero
+after the conditioning factor $\binom n2+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B]
+Take a connected host satisfying Lemma~\ref{lem:host} for the
+finitely many patterns below and a sufficiently large fixed $C$.
+Suppose a spanning tree avoids all three obstructions of
+Section~\ref{sec:local}. All distances, degrees and neighbourhoods
+in the structural argument refer to this tree unless specified.
+
+\smallskip\noindent\emph{Long paths and branching.}
+The diameter is less than $6b+10$. Otherwise on a longest path
+choose $b$ disjoint adjacent pairs at the left facing right and $b$
+at the right facing left. Between them choose $b$ distinct vertices
+at distance at least three from both batches. These are the three
+lists for \eqref{eq:placement}, with $z$ selected from the middle.
+All required edges go between groups and are chords for every
+selection. Lemma~\ref{lem:host} realizes the quartet with $W=0$
+and $S,T\ge3$, contrary to Lemma~\ref{lem:quartet}.
+
+Root the tree and define height as maximum downward distance.
+No depth contains $3b$ vertices of height at least three. Otherwise
+take disjoint downward paths of length three starting at these
+vertices, and divide the paths into three batches. In each of the
+first two use the bottom vertex and its parent as an ordered pair.
+In the third use the start vertex. The three chosen starts are
+incomparable. Their median lies outside their three rooted subtrees,
+since the path between any two avoids the subtree of the third.
+It is the projection of the third start onto the path between the
+two chosen bottom vertices. Hence $S,T\ge3$ and $W\ge1$ in
+\eqref{eq:placement}. The list property again gives a contradiction.
+
+There are therefore $O(b^2)$ vertices of height at least three.
+No vertex has $6b$ children that themselves have children. Choosing
+one child of each such child and partitioning these two-edge arms
+into six lists would realize \eqref{eq:eightpath}, since consecutive
+entries belong to different groups. This contradicts
+Lemma~\ref{lem:eight}. It follows that the number of vertices with
+children is $O(b^4)$. Indeed if the root has height at least three,
+every vertex of height one or two lies at most two downward steps
+from a vertex of height at least three, through vertices with
+children. If the root has height at most two, count directly from
+the root.
+
+\smallskip\noindent\emph{Vertices of large degree.}
+Call a vertex large if its degree is at least $4b+4$. All large
+vertices lie on one path. Otherwise take a longest path between
+large vertices and a third large vertex outside it. The projection
+of the third vertex is internal, by maximality of the path length.
+The three vertices can serve as hubs with a distinct median. Off
+the connecting subtree they supply $b$ disjoint ordered tuples
+of neighbours of sizes $3,3,2$, respectively. The neighbours are
+distinct across hubs since the tree has unique paths. The word
+$12312312$ requires only edges between different groups, so the
+list property contradicts Lemma~\ref{lem:seven}.
+
+There are only $O(\log b)$ large vertices on that path. To see this,
+bin the lengths of the gaps between successive large vertices into
+$[L,2L)$ for powers of two $L$. There are $O(\log b)$ bins by the
+diameter bound. If ten gaps belong to one bin, take the endpoints
+of the first and tenth of them and the right endpoint of the fifth.
+Name the five vertices from left to right $U,V,Z,Y,X$. Then
+\[
+ P=d(U,V)<2L,\quad Q=d(Y,X)<2L,\quad
+ S=d(V,Z)\ge4L,\quad T=d(Z,Y)\ge4L,
+\]
+since each middle distance contains at least four of the selected
+gaps. At $U,X$ take lists of ordered pairs of distinct off-path
+neighbours, and at $V,Z,Y$ lists of single off-path neighbours.
+For choices $(u_1,u_2),(x_1,x_2),v,z,y$ require the four chords
+\[
+ u_1z,\qquad u_2y,\qquad vx_2,\qquad x_1z .
+\]
+The neighbour edges at $U,V,Y,X$ are private, whereas $Zz$ has
+support $ad$. Reading the path from $U$ to $X$ gives exactly
+Figure~\ref{fig:four} with $W=1$ and $S,T>P+Q$.
+The list property contradicts Lemma~\ref{lem:quartet} once more.
+
+\smallskip\noindent\emph{The final count.}
+Every vertex except the root has a parent. A vertex outside the
+closed host neighbourhood of the large vertices has a parent of
+degree less than $4b+4$ if it has one. Thus at most $1+O(b^5)$
+vertices can lie outside that neighbourhood. There are at most
+nine gaps in each bin, so the set of large vertices has size at
+most $C\log b$ for a fixed $C$. As $1+O(b^5)<\sqrt n$ eventually,
+this contradicts Lemma~\ref{lem:host}.
+
+Each of the three configurations has a full-rank shared list, so
+the selected chords form a forest. The tests used only faces on
+subsets of those chords. This proves the asserted simultaneous
+bound and, by Proposition~\ref{prop:equiv}, the fibre assertion.
+\end{proof}
+
+\subsection*{Finite verification}
+The companion program reproduces the four-row census following
+Lemma~\ref{lem:four}. It computes ranks by binary elimination, checks
+each proper projection, and checks the bound on rejections for
+each group of indispensable columns. It also recovers the obstruction masks
+from tree cuts, checks the two unrestricted ideals by enumerating
+divisors and tests the seven-chord calculation on all $27$ triples
+of arm lengths from one to three. The proof for arbitrary lengths
+uses the duplication argument in Lemma~\ref{lem:seven}.
+
+As checks on Part~I, the program tests the counting identities on all
+$1024$ labelled graphs on five vertices. In each of the $728$
+connected hosts it enumerates all spanning trees, tabulates the
+distribution of the path from $0$ to $1$ and compares it with the
+determinant formula in Section~\ref{sec:diam}, a product of ratios of
+principal minors of the Laplacian. It checks small colex shadows,
+odd sums on restrictions of the binary projective plane
+and ternary projective line, and layer comparisons for selected
+complete graphs and projective and affine geometries. On $K_{4,4}$
+a greedy cover starting in degree five gives the $1071$ tops of
+a pure realization. Lemma~\ref{lem:cover}, the uniform estimates
+and the probability statements are proved analytically.
+
+\subsection*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+
+\bibitem{ANS}
+N. Alon, A. Nachmias and M. Shalev,
+\emph{The diameter of the uniform spanning tree of dense graphs},
+Combin. Probab. Comput. \textbf{31} (2022), no.~6, 1010--1030.
+\doi{10.1017/S0963548322000062}, \arx{2009.09656}.
+
+\bibitem{BMMNZ}
+M. Boij, J. C. Migliore, R. M. Mir\'o-Roig, U. Nagel and F. Zanello,
+\emph{On the shape of a pure $O$-sequence},
+Mem. Amer. Math. Soc. \textbf{218} (2012), no.~1024.
+\doi{10.1090/S0065-9266-2011-00647-7}, \arx{1003.3825}.
+
+\bibitem{BH}
+P. Br\"and\'en and J. Huh,
+\emph{Lorentzian polynomials},
+Ann. of Math. (2) \textbf{192} (2020), no.~3, 821--891.
+\doi{10.4007/annals.2020.192.3.4}, \arx{1902.03719}.
+
+\bibitem{CDMPY}
+S. Corry, A. Dochtermann, S. McClain, D. Perkinson and L. Yi,
+\emph{Cycle systems, coparking functions, and $h$-vectors of matroids},
+preprint, 2025. \arx{2509.11460}.
+
+\bibitem{CDHMOT}
+P. Cranford, A. Dochtermann, E. Haithcock, J. Marsh, S. Oh and A. Truman,
+\emph{Biconed graphs, weighted forests, and $h$-vectors of matroid complexes},
+Electron. J. Combin. \textbf{28} (2021), no.~4, Paper No.~4.31.
+\doi{10.37236/9849}, \arx{2005.09138}.
+
+\bibitem{DLOW}
+J. David, P. Lai, S. Oh and C. Wu,
+\emph{Triconed graphs, weighted forests, and $h$-vectors of matroid complexes},
+preprint, 2021. \arx{2109.01233}.
+
+\bibitem{Katona}
+G. Katona,
+\href{https://real.mtak.hu/21121/}{\emph{A theorem of finite sets}},
+in \emph{Theory of Graphs} (Tihany, 1966),
+Akad\'emiai Kiad\'o, Budapest, 1968, 187--207.
+
+\bibitem{KS}
+S. Klee and J. A. Samper,
+\emph{Lexicographic shellability, matroids, and pure order ideals},
+Adv. in Appl. Math. \textbf{67} (2015), 1--19.
+\doi{10.1016/j.aam.2015.03.003}, \arx{1406.1951}.
+
+\bibitem{Kook}
+W. Kook, \emph{The $h$-vector of coned graphs},
+Appl. Math. Lett. \textbf{24} (2011), no.~4, 528--532.
+\doi{10.1016/j.aml.2010.11.007}.
+
+\bibitem{KookPure}
+W. Kook, \emph{A multicomplex of partially edge-rooted forests},
+European J. Combin. \textbf{33} (2012), no.~4, 505--509.
+\doi{10.1016/j.ejc.2011.11.006}.
+
+\bibitem{Kruskal}
+J. B. Kruskal, \emph{The number of simplices in a complex},
+in \emph{Mathematical Optimization Techniques} (R. Bellman, ed.),
+Univ. of California Press, Berkeley, 1963, 251--278.
+\doi{10.1525/9780520319875-014}.
+
+\bibitem{Macaulay}
+F. S. Macaulay,
+\emph{Some properties of enumeration in the theory of modular systems},
+Proc. London Math. Soc. (2) \textbf{26} (1927), no.~1, 531--555.
+\doi{10.1112/plms/s2-26.1.531}.
+
+\bibitem{Merino}
+C. Merino, \emph{The chip firing game and matroid complexes},
+Discrete Math. Theor. Comput. Sci. Proc. \textbf{AA} (2001), 245--256.
+\doi{10.46298/dmtcs.2278}.
+
+\bibitem{MNRV}
+C. Merino, S. D. Noble, M. Ram\'irez-Ib\'a\~nez and R. Villarroel-Flores,
+\emph{On the structure of the $h$-vector of a paving matroid},
+European J. Combin. \textbf{33} (2012), no.~8, 1787--1799.
+\doi{10.1016/j.ejc.2012.04.002}, \arx{1008.2031}.
+
+\bibitem{Oh}
+S. Oh, \emph{Relaxed coparking functions and Stanley's conjecture for
+matroid $h$-vectors}, preprint, 2026. \arx{2609.17446}.
+
+\bibitem{Pull}
+A. R. Pullagurla,
+\emph{Suho Oh fibre systems and pure $O$-sequences for corank-$3$
+matroids: weighted classes and bounded-line cosimple duals
+(computer-assisted)}, preprint, December 2026.
+\doi{10.5281/zenodo.24908685}.
+
+\bibitem{Stanley}
+R. P. Stanley, \emph{Cohen--Macaulay complexes}, in
+\emph{Higher Combinatorics} (M. Aigner, ed.), NATO Adv. Study Inst.
+Ser. C, vol.~31, Reidel, Dordrecht, 1977, 51--62.
+\doi{10.1007/978-94-010-1220-1_3}.
+
+\bibitem{Swartz}
+E. Swartz, \emph{$g$-Elements of matroid complexes},
+J. Combin. Theory Ser. B \textbf{88} (2003), no.~2, 369--375.
+\doi{10.1016/S0095-8956(03)00038-8}, \arx{math/0210376}.
+
+\bibitem{Wilson}
+D. B. Wilson,
+\emph{Generating random spanning trees more quickly than the cover time},
+Proc. 28th Annual ACM Symposium on Theory of Computing,
+ACM, New York, 1996, 296--303. \doi{10.1145/237814.237880}.
+
+\bibitem{WPone}
+P. Wu and Q. Peng,
+\emph{Pure $O$-sequences for rank-five binary matroids and graphic
+matroids of rank at most six}, preprint, December 2026.
+\doi{10.5281/zenodo.25064759}.
+
+\bibitem{WPtwo}
+P. Wu and Q. Peng,
+\emph{Pure $O$-sequences for rank-five matroids, graphic matroids of
+rank at most eight, and spanning-tree obstructions}, preprint,
+December 2026. \doi{10.5281/zenodo.25068834}.
+
+\bibitem{WPthree}
+P. Wu and Q. Peng,
+\emph{Binary fibre systems, graphic matroids of corank at most four,
+and weighted Wagner graphs for Stanley's conjecture}, preprint,
+December 2026. \doi{10.5281/zenodo.25080050}.
+
+\end{thebibliography}
+\end{document}
